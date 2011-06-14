@@ -1,0 +1,1532 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html
+	  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <title>Linterna Mágica</title>
+    <meta name="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="author" content="Ivaylo Valkov - ivaylo@e-valkov.org" />
+    <meta name="designer" content="Anton Katsarov - anton@katsarov.org" />
+
+    <meta name="robots" content="index,follow" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="Video player" />
+    <meta name="coverage" content="Worldwide" />
+    <meta name="MSSmartTagsPreventParsing" content="true" />
+
+    <meta name="description" content="Linterna Mágica is &quot;tiny&quot; script that replaces video flash objects with object tag that is playable by browser video plugin" />
+
+
+    <meta name="keywords" content="linternamagica, Greasemonkey, flash replacement, video player" />
+
+
+    <link rel="stylesheet" href="css/screen.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="css/slimbox.css" type="text/css" media="screen" />
+
+    <link rel="icon" type="image/png" href="css/favicon.png" />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="css/favicon.ico" />
+
+    <script type="text/javascript" src="js/mootools.js"></script>
+    <script type="text/javascript" src="js/mootools-more.js"></script>
+    <script type="text/javascript" src="js/viewer.js"></script>
+    <script type="text/javascript" src="js/slimbox.js"></script>
+    <script type="text/javascript" src="js/page.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="content">
+	<div class="header">
+	  <h1>Linterna Mágica</h1>
+
+	  <p class="noshow">
+	    <a href="#translations">See the available translations of this page</a>
+	    <a href="#toc">See the table of contents</a>
+	    <a href="#what-is-it">See the first section</a>
+	  </p>
+
+	  <a id="web-install-download" href="#download">Download <span>version 0.0.9-7</span></a>
+
+	  <p class="slogan">Watch <span class="video">video</span> on the web <span class="way">in a brand new way<span class="noshow">:</span></span> <span class="second-slogan-line1">&quot;You don't need a glint, </span><span class="second-slogan-line2">the magic lantern is ignited!&quot;</span></p>
+
+	  <div id="translations">
+	    Translations: <a title="Bulgarian" href="index.bg.html">български</a>
+	  </div>
+	  <div id="toc">
+	    <ul>
+	      <li><a href="#what-is-it">What is Linterna Mágica?</a></li>
+	      <li><a href="#why">Why it exists?</a></li>
+	      <li><a href="#who">Who made Linterna Mágica?</a></li>
+	      <li><a href="#Support">Support</a>
+		<ul>
+		  <li><a href="#browsers">Supported browsers</a></li>
+		  <li><a href="#plugins">Supported video plugins</a></li>
+		  <li><a href="#websites">Supported websites</a></li>
+		  <li><a href="#not-supported">Not supported websites</a></li>
+		  <li><a href="#never">Linterna Mágica is not working with specific browser or plugin or operating
+		      system. Is it possible to supported it?</a></li>
+		</ul>
+	      </li>
+	      <li><a href="#license">License</a></li>
+	      <li>
+		<a href="#download">Downloads</a>
+		<ul>
+		  <li><a href="#download-stable">Stable releases</a></li>
+		  <li><a href="#download-unstable">Unstable releases</a></li>
+		  <li><a href="#download-svn">Source from svn</a></li>
+		  <li><a href="#download-util">Utilities</a></li>
+		</ul>
+	      </li>
+	      <li><a href="#help">Documentation</a>
+		<ul>
+		  <li><a href="#build">Building the user script</a></li>
+		  <li><a href="#install">Installation</a></li>
+		  <li><a href="#config">Configuration options</a></li>
+		  <li><a href="#config-include">Stop execution on every site</a></li>
+		</ul>
+	      </li>
+	      <li><a href="#screenshots">Screenshots</a></li>
+	      <li><a href="#testing-plugins">Test Linterna Mágica</a></li>
+	      <li><a href="#report-bugs">Report bugs</a></li>
+	      <li><a href="#mailing-lists">Mailing lists</a></li>
+
+	      <li><a href="#news">News</a></li>
+	    </ul>
+	  </div>
+	</div>
+
+	<h2 id="what-is-it">What is Linterna Mágica?</h2>
+	<div class="hider">
+	  <div class="hider-content">
+	    <h3>What is Linterna Mágica?</h3>
+	    <p>Linterna Mágica <a id="pronounce"
+	      href="audio/linterna-magica-pronounce.ogg"><img alt="listen
+	      pronounciation" title="listen pronounciation"
+	      src="css/listen.png"/></a> is &quot;tiny&quot; (at least
+	      it started that way) script written in JavaScript for
+	      the <a href="http://greasespot.net">Greasemonkey</a>
+	      extension. It searches web pages for flash objects with
+	      links to video clips and replaces them with
+	      &lt;object&gt; tag that is playable by browser
+	      video <a title="Supported plugins"
+	      href="#plugins">plugin</a>. The program is named after
+	      an early version of a projection apparatus
+	      - <a href="http://en.wikipedia.org/wiki/Magic_lantern_(projector)">Laterna
+	      Magica</a>. The name was taken by another project, so
+	      the Spanish translation is used now.</p>
+	    <h3 id="why">Why it exists?</h3>
+
+	    <p>The short answer: I had spare time and was curious is it going to work.</p>
+
+	    <p>The long answer: <a href="http://www.gnu.org/philosophy/free-sw.html">Free software</a> flash
+	      plugins like <a href="http://www.gnu.org/software/gnash/">Gnash</a>
+	      and <a href="http://swfdec.freedesktop.org">Swfdec</a> do not
+	      work well with video flash players on every site. On top of that:</p>
+
+	    <ul>
+	      <li>Even with free plugin you run a lot of proprietary software as ActionScript</li>
+	      <li>Even the free software plugins use too much resources</li>
+	      <li>Flash is proprietary technology</li>
+	      <li>Flash is not a web standard</li>
+	      <li>Most of the flash objects in a page contain useless stuff</li>
+	    </ul>
+
+	    <p>Playback of video clips in a browser is technically
+	      possible since the existence of the &lt;object&gt; tag
+	      (around 1999; maybe even before that?!). To watch a
+	      video inside a browser the user always needs a plugin (HTML5
+	      changes that a bit). Why it should be flash plugin?</p>
+
+	    <p>Most of the time I do not have Gnash or Swfdec
+	      installed. I do not care about flash, except sometimes
+	      for video clips. I got tired of using
+	      Bash/Perl/Python... scripts to download video clips and watch
+	      them. Linterna Mágica was born.</p>
+
+	    <h3 id="who" >Who made Linterna Mágica?</h3>
+	    <dl>
+	      <dt>Original idea and programming:</dt>
+	      <dd><a href="http://www.e-valkov.org/">Ivaylo Valkov</a>
+		<a href="mailto:Ivaylo Valkov &lt;ivaylo@e-valkov.org&gt;?subject=About Linterna Mágica">&lt;ivaylo@e-valkov.org&gt;</a>
+	      </dd>
+	      <dt>Design:</dt>
+	      <dd><a href="http://www.katsarov.org">Anton Katsarov</a>
+		<a href="mailto:Anton Katsarov &lt;anton@katsarov.org&gt;?subject=About Linterna Mágica">&lt;anton@katsarov.org&gt;</a>
+	      </dd>
+	    </dl>
+	  </div>
+	</div>
+
+	<h2 id="support">Support</h2>
+	<div class="hider">
+	  <div class="hider-content">
+
+	    <h3 id="browsers">Supported browsers</h3>
+	    <p>Linterna Mágica is tested with:</p>
+	    <ul>
+	      <li><a href="http://projects.gnome.org/epiphany/">Epiphany</a>
+		<p id="ephy-note">Epiphany versions older than 2.30 might have problems with Greasemonkey.</p>
+	      </li>
+	      <li>Free software versions of Firefox
+		  <p id="ff-note">Free software versions of Firefox that support the Greasemonkey extension should work. Only <a href="http://www.gnu.org/software/gnuzilla/" title="Free software version of Firefox maintained by the GNU project"><abbr title="GNU's Not Unix!">GNU</abbr> IceCat</a>, <a href="http://trisquel.info/en/wiki/web-browser" title="Free software version of Firefox  maintained by Trisquel">Web Browser/ABrowser</a> and <span id="iceweasel" title="Free software version of Firefox maintained by Debian">Iceweasel</span> are tested.</p>
+	      </li>
+	      <li><a href="http://www.twotoasts.de/index.php?/pages/midori_summary.html">Midori</a>
+		 <p id="midori-note"> Only versions 0.2.2 and 0.2.4
+		 are tested. There are reports from users that version
+		 0.3.2 works too.</p>
+	      </li>
+	    </ul>
+
+	    <h3 id="plugins">Supported video plugins</h3>
+	    <p>Plugins that can handle "video/flv" and  "video/mp4" should work right away. Some plugins provide an API which is used in Linterna Mágica to support web controls, but this will require modifications to the code, if the plugin is not listed as supported. There is a <a href="#config-controls">configuration option</a> to switch between controls provided by the plugin and Linterna Mágica.</p> 
+
+	    <p>These plugins are known to work:</p>
+
+	    <ul>
+	      <li><a href="http://projects.gnome.org/totem/">Totem plugin</a>. 
+		<p>Versions older and equal to 2.30 does not have full
+		  API support for web controls. Newer versions of Totem have
+		  been patched (<a href="https://bugzilla.gnome.org/show_bug.cgi?id=623790">#623790</a>, <a href="https://bugzilla.gnome.org/show_bug.cgi?id=618929">#618929</a>) and should work.</p>
+	      </li>
+	      <li><a href="http://videolan.org">VLC plugin</a></li>
+	      <li><a href="http://sites.google.com/site/kdekorte2/gecko-mediaplayer">gecko-mediaplayer plugin</a>
+		<p>Note: Have in mind that gecko-mediaplayer depends
+		on mplayer for playback. Mplayer is free software by
+		itself, but it can load and recommends binary only
+		codecs. The completely free (as in freedom)
+		distribution of GNU/Linux, Trisquel provides clean
+		version of mplayer.
+		</p>
+		</li>
+	      <li><a href="http://xine-project.org">Xine plugin</a></li>
+	    </ul>
+
+	    <p>
+	      Probably these plugins are available in your GNU/Linux
+	      distribution as a package.
+	    </p>
+
+	    <p id="plugins-tests">You can test your browser plugins
+	    and the installation of Linterna Mágica at the <a
+	    href="plugins-test-page.html"> test page</a>.</p>
+
+	    <h3 id="websites">Supported websites</h3>
+
+	    <p>Linterna Mágica is programmed in such a way that it
+		  might work (and it does) with web sites not
+		  specifically tested and supported. This is achieved
+		  by regular expressions, patterns and similarities
+		  between video sharing and posting sites. The main
+		  idea is that very little should be needed to support
+		  a new site - few changes in a regular expression,
+		  adding an address from where the clip should be
+		  extracted and so on. By default Linterna Mágica runs
+		  on every site, but that might not be suitable for
+		  you. Read
+		  the <a href="#config-include">documentation</a> to
+		  find out how to stop this.</p>
+
+		<p>Some of the most popular video sharing sites are known to work:</p>
+		<ul>
+		  <li>youtube.com</li>
+		  <li>vimeo.com</li>
+		  <li>metacafe.com</li>
+		  <li>dailymotion.com</li>
+		  <li>blib.tv</li>
+		  <li>video.google.com (video.google.*)</li>
+		  <li>vbox7.bg (Bulgarian)</li>
+		</ul>
+
+		<p>There are more than 30 web sites, found with random
+		web searches that are known to work. Web sites that
+		have the video link somewhere in the HTML/JavaScript
+		code, or it can be extracted through some ID, should
+		work. If that is not the case, probably it will be
+		very easy to support them. See the WEBSITES file in
+		Linterna Mágica source tarball for all known working
+		sites and more information.</p>
+
+		<h3 id="not-supported" >Not supported websites</h3>
+
+		<p>Websites that use <a href="http://en.wikipedia.org/wiki/Real_Time_Messaging_Protocol"><abbr title="Real Time Messaging Protocol">RTMP</abbr></a> to transfer the video are not supported.</p>
+
+		<p>For the moment flash objects embedded in remote web
+		sites do not work. Since version 0.0.9 some remote
+		objects are detected and a link to the web page of the
+		video is provided.</p>
+		<h3 id="never">Linterna Mágica is not working with specific browser or plugin or operating
+		  system. Is it possible to support it?</h3>
+
+	    <p>Only <a href="http://www.gnu.org/philosophy/free-sw.html">free software</a> will be supported. Explicit support for non-free software will not be provided. If Linterna Mágica is working with non-free software you must be very &quot;lucky&quot;. Yes, that is sarcasm!</p>
+	  </div>
+	    </div>
+
+	    <h2 id="license" >License</h2>
+
+	    <div class="hider">
+	      <div class="hider-content">
+		<p>Linterna Mágica is free software. You can
+		distribute it and or modify it under the terms of the
+		GNU GPL version 3 or later.  You can see the license
+		in the COPYING file in Linterna Mágica source tarball
+		or at the GNU project web page: <a
+		href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a>.
+		</p>
+		<p>All the supported browsers and plugins are distributed under a free software license.</p>
+
+	      </div>
+	    </div>
+	    <h2 id="download" >Downloads</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+		<ul>
+		  <li><a href="#download-stable">Stable releases</a></li>
+		  <li><a href="#download-unstable">Unstable releases</a></li>
+		  <li><a href="#download-svn">Source from svn</a></li>
+		  <li><a href="#download-util">Utilities</a></li>
+		</ul>
+
+		<h4 id="download-stable">Stable releases</h4>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-7</dd>
+		  <dt>Release date:</dt>
+		  <dd>14 June 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Fixed Blip.tv support. (Bug <a
+			href="https://savannah.nongnu.org/bugs/?33556">#33556</a>)
+		      </li>
+		      <li>
+			Added support for Blip.tv clips in remote sites
+			support. Linterna Mágica plays clips from
+			Blip.tv in remote sites right away, thanks to
+			Blip.tv's JSONP API. You don't have to visit
+			the dedicated clip page at Blip.tv. (Task <a
+			href="https://savannah.nongnu.org/task/?11062">#11062</a>)
+		      </li>
+		      <li>
+			Added support for The Onion
+			(http://theonion.com). (Support ticket <a
+			href="https://savannah.nongnu.org/support/?107708">#107708</a>)
+		      </li>
+		      <li>
+			Fixed HD links visibility in YouTube.  (Bug <a
+			href="https://savannah.nongnu.org/bugs/?33504">#33504</a>)
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  id="web-install" href="downloads/linternamagica-v0.0.9-7.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-6</dd>
+		  <dt>Release date:</dt>
+		  <dd>24 May 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+                        Note: There are bugs already. See
+                        the <a href="#rel-0096-note">news</a> section.
+                      </li>
+		      <li>
+			Dailymotion works without Gnash installed
+			again. (Bug <a
+			href="https://savannah.nongnu.org/bugs/?33324">#33324</a>)
+		      </li>
+		      <li>
+			YouTube clips in remote web sites, embedded
+			with youtube-nocookie.com should be
+			detected. (Bug <a
+			href="https://savannah.nongnu.org/bugs/?33306">#33306</a>)
+		      </li>
+		      <li>
+			The Linterna Mágica button under clips
+			detected in remote web sites should not
+			overlap images and text from the original
+			page anymore. (Bug <a
+			href="https://savannah.nongnu.org/bugs/?33303">#33303</a>)
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  href="downloads/linternamagica-v0.0.9-6.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-5</dd>
+		  <dt>Release date:</dt>
+		  <dd>10 May 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Fixed HD links in Dailymotion.
+		      </li>
+		      <li>
+			Fixed overlapped web controls for YouTube
+			user and channel pages.
+		      </li>
+		      <li>
+			Fullscreen playback with Totem and
+			MPEG4/QuickTime files (for example, some video
+			clips at Blip.tv).
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.9-5.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-4</dd>
+		  <dt>Release date:</dt>
+		  <dd>26 April 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			This is a bug-fix release. Fixed web buttons
+			in GNU IceCat 4 and other versions of Firefox
+			(<a
+			href="https://savannah.nongnu.org/bugs/index.php?33120">bug
+			#331206</a>)
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.9-4.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-3</dd>
+		  <dt>Release date:</dt>
+		  <dd>26 March 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+		    	Fixed support for YouTube. Added support for
+		    	YouTube video clips marked as offensive (<a
+		    	href="https://savannah.nongnu.org/bugs/index.php?32866">bug
+		    	#32866</a>)
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  href="downloads/linternamagica-v0.0.9-3.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-2</dd>
+		  <dt>Release date:</dt>
+		  <dd>15 March 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			The major improvement is for web pages in
+			languages written from right to left. (<a
+			href="https://savannah.nongnu.org/bugs/?32740">bug
+			#32740</a>)
+		      </li>
+		      
+		      <li>Links to the homepage should not send referrer
+		      in GNU IceCat and other versions of Firefox
+		      anymore. (<a
+		      href="https://savannah.nongnu.org/bugs/?32728">bug
+		      #3272</a>)
+		      </li>
+		      <li>
+			Improvements in the update script. (<a href="https://savannah.nongnu.org/bugs/?32764">bug #32764</a>)
+		      </li>
+		      <li>
+			Added support for youtube-nocookie.com
+		      </li>
+		    </ul>
+		  </dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.9-2.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9-1</dd>
+		  <dt>Release date:</dt>
+		  <dd>04 March 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			YouTube changed something just after version
+			0.0.9 was released. This is mainly YouTube
+			bug-fix release.
+		      </li>
+		      <li>Pages loaded with HTTPS work.</li>
+		      <li>Default interval to check for updates
+		      changed to one week.</li>
+		    </ul>
+		    </dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.9-1.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.9</dd>
+		  <dt>Release date:</dt>
+		  <dd>01 March 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <ul>
+		      <li>Fixed blocking in YouTube with GNU IceCat
+		      and Abrowser, while parsing scripts (without
+		      Gnash/Swfdec). Other Firefox versions should
+		      work too. Viewing YouTube without Gnash/Swfdec
+		      should work in every supported browser.</li>
+		      <li>You do not need HTML5 capability or
+		      Gnash/Swfdec with GNU IceCat and Abrowser while
+		      viewing Vimeo.</li>
+		      <li>Added support for public video clips at
+		      Facebook. If they use the same logic for video
+		      clips available after login, Linterna Mágica
+		      should work with them too. I never had Facebook
+		      account, and I am not planning to make one just
+		      for testing. For video clips available after
+		      login you depend on Facebook mercy.</li>
+		      <li>Fixed support for Daylimotion. Only clips 
+		      hosted at Dailymotion work. As always.</li>
+		      <li>Fixed support for Vimeo with clips encoded
+		      in MPEG4 while using Totem plugin. </li>
+
+		      <li>The major change from development point of
+		      view is that the source code is split into
+		      JavaScript, CSS and image files. The user script
+		      is build with make, grep, sed, base64 (and other
+		      GNU Coreutils). What this means is that the user
+		      script is not the source code anymore. This will
+		      help maintenance. The split is one step closer
+		      to separate extensions for every browser. This is
+		      a crazy idea, that I have, which will let us
+		      have more freedom and capabilities compared to
+		      the user script.</li>
+
+		      <li>Added updates checker. Linterna Mágica
+		      version 0.0.9 will notify you when there is new
+		      release. You can disable this feature or set
+		      custom interval that should be used to check for
+		      updates.</li>
+
+		      <li>Added capability to read debug messages
+		      trough the interface of Linterna Mágica.</li>
+		      <li>A lot of other fixes that were too much to
+		      remember and were not tracked.</li>
+		      <li>Objects with flash embedded in remote sites
+		      with video clips from Vimeo, YouTube,
+		      Dailymotion and Vbox7 are detected and a link to
+		      the web page of the video is provided.</li>
+		      <li>The userscript is little bit smaller. This
+		      is achieved by stripping comments and optimizing
+		      the embedded PNG images, but new code made it
+		      almost insignificant.</li>
+		      <li>Version 0.0.9 is <a
+		      href="http://savannah.nongnu.org/task/?10874">reviewed</a>
+		      for hosting at <a
+		      href="http://savannah.nongnu.org">Savannah</a>. The
+		      process started with 0.0.8-2, but it overlapped
+		      with the new release. If accepted, the project
+		      will have mailing list and bug tracker. Even the
+		      web page might be moved there.</li>
+		    </ul>
+		  </dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.9.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.8-2</dd>
+		  <dt>Release date:</dt>
+		  <dd>18 December 2010</dd>
+		  <dt>Description:</dt>
+		  <dd>YouTube bug-fix release.</dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.8-2.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.8-1</dd>
+		  <dt>Release date:</dt>
+		  <dd>24 September 2010</dd>
+		  <dt>Description:</dt>
+		  <dd>Documentation fixes. There are no source code changes or new features added.</dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-1.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-1.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.8</dd>
+		  <dt>Release date:</dt>
+		  <dd>28 August 2010</dd>
+		  <dt>Description:</dt>
+		  <dd>This is the first public and stable version.</dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica-v0.0.8.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.user.js.gz">Userscript (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.user.js.bz2">Userscript (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.tar.gz">Source code and documentation (gzip compressed tar archive)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Versions:</dt>
+		  <dd>from 0.0.1 to 0.0.7</dd>
+		  <dt>Release date:</dt>
+		  <dd>Never publicly released</dd>
+		  <dt>Description:</dt>
+		  <dd>Development and testing versions</dd> 
+		  <dt>Links:</dt>
+		  <dd>Not available</dd>
+		</dl>
+
+
+		<h4 id="download-unstable">Unstable releases</h4>
+
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>svn nightly builds</dd>
+		  <dt>Release date:</dt>
+		  <dd>Every night after 00:00 (EET and EEST timezones)</dd>
+		  <dt>Description:</dt>		  
+		  <dd>
+			These versions are automatically build from
+			the svn repository and contain the latest
+			fixes and features. Only userscripts are
+			provided.
+		  </dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  href="downloads/linternamagica-vSVN-trunk.user.js.html">Userscript svn trunk (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.gz">Userscript svn trunk (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.bz2">Userscript svn trunk (bzip2 compressed)</a>
+		      </li>
+		      <li>
+			<a href="downloads/linternamagica-vSVN-stable-branch.user.js.html">Userscript stable branch (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.gz">Userscript stable branch (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.bz2">Userscript stable branch (bzip2 compressed)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<p>
+		<span class="pay-attention-text">The nightly builds
+		are not stable!!! Even the builds from the stable
+		branch might be considered unstable. If possible use a
+		stable version from the the list of <a
+		href="#download-stable">stable releases</a>.</span>
+		</p>
+		<p>
+		  When enough issues are fixed in the stable branch a
+		  new bug-fix release is available (for example
+		  0.0.9-4). This branch is stable enough to be used,
+		  but If possible, use a stable version.
+		</p>
+		<p>The version in trunk is the one under active
+		development.</p>
+		<p>If you decide to use unstable version, it is
+		recommended to disable any other version of Linterna
+		Mágica that is installed. If you can't disable
+		userscripts with your current version of the
+		Greasemonkey extension (or the browser implementation
+		for userscripts), then uninstall any other
+		version. These builds do not check for updates, even
+		if configured to do so.
+		</p>
+
+		<h4 id="download-svn">Source from svn</h4>
+		
+		<p>
+		  You can download the source code of any version from
+		  the <a
+		  href="http://svn.savannah.nongnu.org/viewvc/?root=linterna-magica">svn
+		  repository</a> at our <a
+		  href="https://savannah.nongnu.org/projects/linterna-magica/">project
+		  page at Savannah</a>.
+		</p>
+		
+		<p>
+		  If you want the latest version in development, use:
+		</p>
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/trunk linterna-magica-trunk
+		  </code>
+		</pre>
+
+		<p>The trunk version never checks for updates.</p>
+
+		<p>
+		  If you want the latest code for specific version (in
+		  this case 0.0.9), use:
+		</p>
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/branches/0.0.9 linterna-magica-0.0.9
+		  </code>
+		</pre>
+
+		<p>Each version under branches has the latest fixes
+		for the branch. The version of Linterna Mágica is set
+		to the version of the latest released (or to be
+		released) bug-fix version. This is the latest, not the
+		first released version from the branch.</p>
+
+		<p>
+		  If you want specific bug-fix release (in this case 0.0.9-3), use:
+		</p>
+
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/tags/0.0.9-3 linterna-magica-0.0.9-3
+		  </code>
+		</pre>
+
+		<p>
+		  The versions under tags are the stable releases.
+		</p>
+
+		<h4 id="download-util">Utilities</h4>
+		<dl>
+		  <dt>Name:</dt>
+		  <dd>Linterna Mágica user config</dd>
+		  <dt>Description:</dt>		  
+		  <dd>
+		    Keep your configuration in separate userscript
+		    file. This way your preferences will stay intact
+		    when new version is installed. This works with
+		    builds from trunk and versions above 0.0.10 (not
+		    released yet).
+		  </dd>
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="downloads/linternamagica_user_config.user.js.html">Userscript/source code (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica_user_config.user.js.gz">Userscript/source code (gzip compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica_user_config.user.js.bz2">Userscript/source code (bzip2 compressed)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		
+
+	      </div>
+	    </div>
+
+	    <h2 id="help">Documentation</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+
+		<h3 id="build">Building the user script</h3>
+
+		<p>
+		  Since version 0.0.9 of Linterna Mágica the
+		  userscript have to be build. To do this you will
+		  need the following packages:
+		</p>
+
+		<ul>
+		  <li> GNU make </li>
+		  <li> GNU sed </li>
+		  <li> GNU grep</li>
+		  <li> GNU bash</li>
+		  <li> GNU Coreutils
+		  <ul>
+		    <li>ls; cp; rm; cat; tac; head; tail; cut; tr;
+		    sort; uniq; base64; basename; mktemp; test; echo;
+		    chmod</li>
+		  </ul>
+		  </li>
+		</ul>
+
+		<p>
+		  To build the userscript, inside a terminal change
+		  the directory to the source code directory of
+		  Linterna Mágica and type:
+		</p>
+
+		<pre>
+		  <code>
+     make
+		  </code>
+		</pre>
+
+		<p>
+		  If everything went fine, at the end of the building
+		  process you should see the following message:
+		</p>
+
+		<pre>
+		  <q>
+
+  linternamagica.user.js is ready.
+		  </q>
+		</pre>
+
+		<p>
+		  To remove all the generated files without the
+		  userscript, type:
+		</p>
+
+		<pre>
+		  <code>
+     make clean
+		  </code>
+		</pre>
+
+		<p>
+		  To remove all the generated files and the userscript
+		  file, type:
+		</p>
+
+		<pre>
+		  <code>
+     make distclean
+		  </code>
+		</pre>
+
+		<h3 id="install">Installation</h3>
+		<p>If you know how to install userscripts for your
+		browser, feel free to skip to the <a
+		href="#config">configuration</a> section.</p>
+		<p>First of all, install the Greasemonkey extension for
+		your browser and activate it. For Epiphany it is part
+		of
+		the <a href="http://projects.gnome.org/epiphany/extensions">Epiphany-extensions</a>
+		package. For <a href="#ff-note">free software</a> versions of Firefox 
+		see the <a href="http://www.greasespot.net/">Greasemonkey</a> web page.
+		</p>
+		<p>Probably these extensions are available in your GNU/Linux distribution as a package.</p>
+
+		<p>Second, install the video plugin that you prefer.</p>
+
+		<h3>Installation from the browser</h3>
+		<p>
+		  Load the path where you downloaded Linterna Mágica in your browser:
+		</p>
+		  <pre>
+		    <code>
+    file:///home/user/linterna-magica/
+		    </code>
+		  </pre>
+		<p>
+		  You can also start it from a terminal:
+		</p>
+		<pre>
+		  <code>
+    epiphany file:///home/user/linterna-magica/
+		  </code>
+		</pre>
+		<p>or</p>
+		  <pre>
+		    <code>
+    abrowser file:///home/user/linterna-magica/
+		    </code>
+		    </pre>
+		<p>or</p>
+		<pre>
+		  <code>
+    icecat file:///home/user/linterna-magica/
+		  </code>
+		</pre>
+		<p>
+		  Right-click the user script and from the menu select
+		</p>
+		<dl>
+		  <dt>For Epiphany:</dt>
+		  <dd>&quot;Install userscript&quot;</dd>
+		  <dt>For GNU IceCat and other free software versions
+		  of Firefox:</dt>
+		  <dd>&quot;View User Script Source&quot;. In the new window click the Greasemonkey &quot;Install&quot; button.</dd>
+		  <dt>For Midori:</dt>
+		  <dd>Midori versions 0.2.2 and 0.2.4 do not support
+		  installation of userscripts from the browser.
+		  </dd>
+		</dl>
+
+		<p>
+		  You can also install it from this page by
+		  right-clicking the link "Userscript (not
+		  compressed)" in the <a
+		  href="#download">downloads</a> section.
+		</p>
+
+
+		<h3>Installation from a terminal</h3>
+		<p>Another option to install the userscript is to copy it from a terminal.</p>
+
+		<h4>For Epiphany:</h4>
+		    <pre>
+		      <code>
+    cp linternamagica.user.js ~/.gnome2/epiphany/extensions/data/greasemokey/linterna_magica.user.js
+		      </code>
+		    </pre>
+
+		<h4>For GNU IceCat:</h4>
+		<pre>
+		  <code>
+  mkdir ~/.gnuzilla/icecat/profile/gm_scripts/linterna_magica/
+  cp linternamagica.user.js ~/.gnuzilla/icecat/profile/gm_scripts/linterna_magica/linterna_magica.user.js
+		  </code>
+		</pre>
+
+
+		<h4>For other free software versions of Firefox:</h4>
+		  <pre>
+		  <code>
+  mkdir ~/.mozilla/firefox/profile/gm_scripts/linterna_magica/
+  cp linternamagica.user.js ~/.mozilla/firefox/profile/gm_scripts/linterna_magica/linterna_magica.user.js
+		  </code>
+		</pre>
+
+		<h4>For Midori:</h4>
+		<pre>
+		  <code>
+    mkdir ~/.local/share/midori/scripts/
+    cp linternamagica.user.js ~/.local/share/midori/scripts/linterna_magica.user.js
+		  </code>
+		</pre>
+
+		<h3 id="config">Configuration options</h3>
+
+		<p>Linterna Mágica has some configuration options. The
+		only way (for now) to configure it, is to edit the code
+		of the userscript. Open the userscript file and look
+		for &quot;<code>var
+		linterna_magica_options</code>&quot;. This is a
+		JavaScript object that keeps configuration options in
+		&quot;option&quot;:&quot;value&quot; format:</p>
+		<pre>
+		  <code>
+ var linterna_magica_options =
+ {
+    "debug": 1,
+    "log_to": "web",
+    "updates": "1w",
+    "priority": "self",
+    "autostart": "off",
+    "controls": "self",
+    "cookies":  "restore",
+    "wait_dm": "off",
+ };
+		  </code>
+		</pre>
+
+		<p>Available options are:</p>
+		<dl>
+		  <dt>debug</dt>
+		  <dd>This option sets the debug level. The debug information is printed in the console.
+		    <dl>
+		      <dt>0</dt>
+		      <dd>Do not print anything (default)</dd>
+		      <dt>1..5</dt>
+		      <dd>Print debug information</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-log-to">log_to</dt>
+		  <dd>Where to print the debugging information when debug is not zero.
+		    <dl>
+		      <dt>web</dt>
+		      <dd>Print messages in the web page (default)</dd>
+		      <dt>console</dt>
+		      <dd>Use the debugging console of the browser</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-updates">updates</dt>
+		  <dd>Should Linterna Mágica automatically check and
+		  notify for updates.
+		  <dl>
+		      <dt>off/disabled/no/never/false/0</dt>
+		      <dd>Do not check.</dd>
+
+		      <dt>&lt;time&gt;&lt;type&gt;</dt>
+		      <dd>Check at interval. (default 1w)
+
+		      <dl>
+			<dt>&lt;time&gt;</dt>
+			<dd>positive integer</dd>
+			<dt>&lt;type&gt;</dt>
+			<dd>d/w/m/y
+			<dl>
+			  <dt>d</dt>
+			  <dd>day</dd>
+			  <dt>w</dt>
+			  <dd>week</dd>
+			  <dt>m</dt>
+			  <dd>month</dd>
+			  <dt>y</dt>
+			  <dd>year</dd>
+			</dl>
+			</dd>
+		      </dl>
+		      </dd>
+		  </dl>
+		  </dd>
+
+		  <dt>priority</dt>
+		  <dd>This options sets if Linterna Mágica should replace found objects.
+		    <dl>
+		      <dt>self</dt>
+		      <dd>Replace the flash object (default)</dd>
+		      <dt>plugin</dt>
+		      <dd>Use Gnash/Swfdec. A button next to the flash object switches to Linterna Mágica.</dd>
+		    </dl>
+		  </dd>
+
+		  <dt>autostart</dt>
+		  <dd>Auto start playback. If more than one object is found, only the first one will start playback.
+		    <dl>
+		      <dt>on/enabled/true</dt>
+		      <dd>Auto start the clip (default)</dd>
+		      <dt>off/disabled/false</dt>
+		      <dd>Do not start the clip</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-controls">controls</dt>
+		  <dd>Buttons for controlling the video
+		    <dl>
+		      <dt>self</dt>
+		      <dd>Use controls provided by Linterna Mágica (default)</dd>
+		      <dt>plugin</dt>
+		      <dd>Use controls provided by the video plugin.</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-cookies">cookies</dt>
+		  <dd>The way cookies are processed. Please
+		    <span class="pay-attention-text">read</span> <a href="#pay-attention-text">
+		    &quot;A note on cookies&quot;</a>, few lines below.
+		    <dl>
+		      <dt>delete</dt>
+		      <dd>Just delete cookies</dd>
+		      <dt>restore</dt>
+		      <dd>Extract and restore cookies (default).</dd>
+		    </dl>
+		  </dd>
+		 
+		  <dt id="config-dm-wait">wait_dm</dt>
+		  <dd>Timeout before processing Dailymotion. If you
+		  have problems increase the value. 
+		    <dl>
+		      <dt>off/no/disabled/false/0</dt>
+		      <dd>Don't wait (default)</dd>
+		      <dt>&lt;integer&gt;</dt>
+		      <dd>Wait &lt;integer&gt;  milliseconds. 1 s = 1000 ms.</dd>
+		    </dl>
+		  </dd>
+
+		</dl>
+
+		<h3 id="config-note-updats" >A note on updates</h3>
+		<p>
+		  Linterna Mágica checks for updates every time the
+		  configured interval is reached plus the first and at
+		  the second day after the exact match.</p>
+
+		<h3 id="pay-attention-text">A note on cookies</h3>
+
+		<p>
+		  A weird hack to get data from YouTube and Dailymotion without cookies
+		  is used. With cookies the video link data is garbage for Linterna
+		  Mágica.
+		</p>
+
+		  <p>
+		    First the cookies are removed by setting their expiration dates in the
+		    past. A request on the background (XMLHttpRequest) for the video page
+		    (for example watch?v=x) is made. The required data is extracted and
+		    the replacement video object is created. Cookies values can be saved
+		    before the request and restored later, but not their original
+		    expiration dates. Restored cookies will expire when the browser is
+		    closed. This hack might break login/favourites/recently watched and
+		    other features for sites supported this way. The browser will
+		    automatically set new values to some of the cookies with the
+		    background request. 
+		  </p>
+		  <p>For Dailymotion there is a timeout option. During the first tests of
+		  this fix there were some problems if the background request was made
+		  too soon. It seemed that not all cookies were set by the site and
+		  cleared by Linterna Mágica before the request. Later everything worked
+		  without timeout. If you have problems with Dailymotion increase the
+		  value for the "wait_dm" option.
+		  </p>
+
+		<h3 id="config-include">Stop execution on every site</h3>
+
+		<p>By default Linterna Mágica will run on every site. This is something
+		  that you might not like. You can configure it to run only on some
+		  pages.  Open the source file and look for &quot;// @include
+		  http://*&quot;. Remove this and place the same statement for every
+		  site you wish to use Linterna Mágica with:</p>
+
+		<pre>
+		  <code>
+ // @include http://example.org
+ // @include http://example2.org
+ ...
+ // @include http://exampleN.org
+		  </code>
+		</pre>
+	      </div>
+	    </div>
+
+	    <h2 id="screenshots" >Screenshots</h2>
+		<div id="gallery">
+		  <a href="images/youtube.png"><img  title="Screenshot of youtube.com: Eben Moglen - Freedom in The Cloud" alt="Screenshot of youtube.com: Eben Moglen - Freedom in The Cloud" src="img/youtube.png" /></a>
+		</div>
+	    <div class="hider">
+	      <div class="hider-content">
+		<div id="gallery-static">
+		  <a rel="lightbox-linterna-magica" href="images/youtube.png"><img  title="Screenshot of youtube.com: Eben Moglen - Freedom in The Cloud" alt="Screenshot of youtube.com: Eben Moglen - Freedom in The cloud" src="img/youtube.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/googlevideo.png"><img title="Screenshot of video.google.com: Richard Stallman - The Free Software Movement and the GNU/Linux Operation System" alt="Screenshot of video.google.com: Richard Stallman - The Free Software Movement and the GNU/Linux Operation System" src="img/googlevideo.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/vimeo.png"><img title="Screenshot of vimeo.com: Stephen Fry on free Software" alt="Screenshot of vimeo.com: Stephen Fry on free software" src="img/vimeo.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/bliptv.png"><img title="Screenshot of blip.tv: Uwe Hermann - Coreboot hacking. How to solder PLCC socket on your board" alt="Screenshot of blip.tv: Uwe Hermann - Coreboot hacking - How to solder PLCC socket on your board" src="img/bliptv.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/dailymotion.png"><img title="Screenshot of dailymotion.com: Big Buck Bunny" alt="Screenshot of dailymotion: Big Buck Bunny" src="img/dailymotion.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/vbox7.png"><img title="Screenshot of vbox7.com: Elephants Dream" alt="Screenshot of vbox7.com: Elephants dream" src="img/vbox7.png" /></a>
+		</div>
+	      </div>
+	    </div>
+
+	    <h2 id="testing-plugins">Test Linterna Mágica</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+		<p>You can test your browser
+		plugins and the installation of Linterna Mágica at the
+		<a href="plugins-test-page.html"> test page</a>.</p>
+	      </div>
+	    </div>
+
+	    <h2 id="report-bugs">Report bugs</h2>
+	    <div class="hider">
+	     <div class="hider-content">
+	        <p>You could <a
+	        href="https://savannah.nongnu.org/support/?func=additem&amp;group=linterna-magica"
+	        >report</a> <a
+	        href="https://savannah.nongnu.org/support/?group=linterna-magica">
+	        bugs</a> at the <a
+	        href="https://savannah.nongnu.org/projects/linterna-magica">project's
+	        page</a> at Savannah. Use the "Tech Support
+	        Manager"/"Support" section. The "Bugs" tracker is for
+	        developers only.
+		</p>
+	     </div>
+	    </div>
+
+	    <h2 id="mailing-lists">Mailing lists</h2>
+	    <div class="hider">
+	     <div class="hider-content">
+	        <p>The mailing lists are available in the <a
+	        href="https://savannah.nongnu.org/mail/?group=linterna-magica">Mailing
+	        lists</a> section at our Savannah project page.
+		</p>
+	     </div>
+	    </div>
+
+
+	    <h2 id="news">News</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+
+		<h4>14 June 2011</h4>
+		<ul>
+		  <li>
+		    Linterna Mágica 0.0.9-7 is out. Release info
+		    available in the "Downloads" section.
+		  </li>
+		  <li>
+		    Linterna Magica has finaly switched entirely to
+		    Savannah. The website is transferred there. A
+		    work-around for download statistics for JavaScript
+		    files (userscripts) had been found, so the switch
+		    is possible.
+		  </li>
+		</ul>
+
+		<h4 id="rel-0096-note">09 June 2011</h4>
+                <ul>
+                  <li>There are <a
+                  href="https://savannah.nongnu.org/bugs/?33505">few</a>
+                  <a
+                  href="https://savannah.nongnu.org/bugs/?33504">bugs</a>
+                  in version 0.0.9-6 already. If you have found more
+                  bugs and report them, they will be fixed for version
+                  0.0.9-7.
+                  </li>
+                  <li>
+                    Bug-fix versions are released Tuesdays (timezone EET/EEST).
+                  </li>
+                </ul>
+
+		<h4>24 May 2011</h4>
+		<ul>
+		  <li>
+		    Linterna Mágica 0.0.9-6 is out. Release info
+		    available in the "Downloads" section.
+		  </li>
+		</ul>
+
+		<h4>10 May 2011</h4>
+		<ul>
+		  <li>
+		    Linterna Mágica 0.0.9-5 is out. Fixed HD links in
+		    Dailymotion. Fixed overlapped web controls in
+		    YouTube. Fullscreen playback with Totem and MPEG4
+		    clips.
+		  </li>
+		  <li>
+		    New download options were added a week ago. You
+		    can download automatically build versions from
+		    svn. Check the "<a href="#download">Downloads</a>"
+		    section.
+		  </li>
+		</ul>
+
+		<h4>26 April 2011</h4>
+		<ul>
+		  <li>
+		    Linterna Mágica 0.0.9-4 is out. Fixed web buttons in
+		    GNU IceCat 4 and other versions of Firefox.
+		  </li>
+		</ul>
+
+	    <h4>26 March 2011</h4>
+            <ul>
+	      <li>
+		Linterna Mágica 0.0.9-3 bug-fix release is out.
+	      </li>
+            </ul>
+
+	    <h4>15 March 2011</h4>
+            <ul>
+	      <li>
+		The project is now hosted at Savannah. Check our <a
+		href="https://savannah.nongnu.org/projects/linterna-magica">project
+		page</a> at <a
+		href="https://savannah.nongnu.org">Savannah</a>. We
+		have users mailing list, bug tracker and svn
+		repository there. The web page is still not moved
+		there and it is not clear is it going to be.
+	      </li>
+	      <li>
+		Linterna Mágica 0.0.9-2 bug-fix release is out.
+	      </li>
+            </ul>
+	    <h4>04 March 2011</h4>
+            <ul>
+	      <li>
+			YouTube changed something just after version
+			0.0.9 was released. New YouTube bug-fix
+			release 0.0.9-1 available.
+	      </li>
+            </ul>
+
+	    <h4>01 March 2011</h4>
+            <ul>
+              <li>After nearly a month of development and fixes,
+              Linterna Mágica version 0.0.9 is out. Lots of new goodies. Enjoy!</li>
+            </ul>
+	    <h4>13 February 2011</h4>
+            <ul>
+              <li>New version coming soon.</li>
+            </ul>
+	    <h4>18 December 2010</h4>
+	    <ul>
+      	      <li>Linterna Mágica version 0.0.8-2 is out. Youtube is
+      	      working again.</li>
+	      <li>There is a <a href="#config-cookies">new configuration option</a>. <span class="pay-attention-text">Read</span> the documentation.</li>
+	    </ul>
+	    <h4>10 December 2010</h4>
+	    <ul>
+      	      <li>Linterna Mágica does not work in Youtube anymore. Bug-fix release coming soon.</li>
+	      <li>We have a group on <a href="http://identi.ca/group/linternamagica">identi.ca</a></li>
+	    </ul>
+	    <h4>24 September 2010</h4>
+	    <ul>
+	      <li>Added <a href="plugins-test-page.html">test
+		  page</a> in <a href="#plugins-tests">support</a>
+		section.</li>
+	      <li>Added instructions for GNU IceCat
+		in <a href="#help">documentation</a>
+		section.</li>
+	    </ul>
+	  </div>
+	</div>
+
+      <!-- 	<h2 id="identica-flow">Latest noticses from Identi.ca</h2> -->
+      <!-- 	<div class="hider"> -->
+      <!-- 	  <div id="identica-content" class="hider-content"> -->
+      <!-- 	  </div> -->
+      <!-- 	</div> -->
+      </div>
+     
+	  <div class="footer">
+	    <p class="identica">
+	      <a href="http://identi.ca/group/linternamagica">Follow us on Identi.ca</a>
+	    </p>
+
+	    <address>Author: <a href="http://www.e-valkov.org/">Ivaylo Valkov</a>
+	      <a href="mailto:Ivaylo Valkov &lt;ivaylo@e-valkov.org&gt;?subject=About Linterna Mágica">&lt;ivaylo@e-valkov.org&gt;</a>
+	    </address>
+	      <address>
+		Design: <a href="http://www.katsarov.org">Anton Katsarov</a>
+		<a href="mailto:Anton Katsarov &lt;anton@katsarov.org&gt;?subject=About Linterna Mágica">&lt;anton@katsarov.org&gt;</a>
+		</address>
+
+	    <p id="xhtml">
+	      	<a href="http://validator.w3.org/check?uri=referer" title="Valid xHTML 1.0 Strict"> <span>XHTML</span> </a>
+	    </p>
+
+	  
+	    <div id="donate">
+	    <div class="donation-method donate-paypal">
+	      <form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+		<p>
+		  <input type="hidden" name="cmd" value="_s-xclick" />
+		  <input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
+" />
+		  <input type="image" src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_GB/i/btn/btn_donate_SM.gif"  name="submit" alt="PayPal - The safer, easier way to pay online." />
+		  <img alt=""  src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_US/i/scr/pixel.gif" width="1" height="1" />
+		</p>
+	      </form>
+
+	    </div>
+	    
+	    <div class="donation-method">
+	      <a href="https://flattr.com/thing/151921/Linterna-Magica">
+	      <img src="https://api.flattr.com/button/flattr-badge-large.png" alt="Flattr this" title="Flattr this"  /></a>
+	    </div>
+	    </div>
+
+	  </div>
+	</div>
+      </body>
+    </html>
