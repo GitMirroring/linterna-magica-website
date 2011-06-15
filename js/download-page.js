@@ -24,16 +24,22 @@
 
 window.addEventListener("load", function(e)
 {
-    var link = document.getElementById("web-install-download");
-    if (link &&
-	/Firefox|Gecko\/[0-9]+|IceCat/i.test(navigator.userAgent))
+    var timeout = function () 
     {
-	// It is not a good idea to do user-agent sniffing, but this
-	// is the only way to guess if Greasemonkey is installed.
-	// Redirect to the userscript, if Greasemonkey is likely to be
-	// installed. It starts the installation process
-	// automaticaly. Other implementations (epiphany/Midori) show
-	// the source.
-	window.location = link;
+	var link = document.getElementById("web-install-download");
+	if (link &&
+	    /Firefox|Gecko\/[0-9]+|IceCat/i.test(navigator.userAgent))
+	{
+	    // It is not a good idea to do user-agent sniffing, but this
+	    // is the only way to guess if Greasemonkey is installed.
+	    // Redirect to the userscript, if Greasemonkey is likely to be
+	    // installed. It starts the installation process
+	    // automaticaly. Other implementations (epiphany/Midori) show
+	    // the source.
+	    window.location = link;
+	};
+
+	// 10 seconds delay
+	setTimeout(timeout, 10000);
     }
 }, true);
