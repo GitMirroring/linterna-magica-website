@@ -1,0 +1,1588 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html
+	  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="bg" lang="bg">
+  <head>
+    <title>Linterna Mágica</title>
+    <meta name="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="author" content="Ivaylo Valkov - ivaylo@e-valkov.org" />
+    <meta name="designer" content="Anton Katsarov - anton@katsarov.org" />
+
+    <meta name="robots" content="index,follow" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="Video player" />
+    <meta name="coverage" content="Worldwide" />
+    <meta name="MSSmartTagsPreventParsing" content="true" />
+
+    <meta name="description" content="Linterna Mágica е „малък“ скрипт, подменящ флаш обекти съдържащи видео с елемента object, който може да се обрабтова от приставка за видео клипове към браузъра" />
+
+
+    <meta name="keywords" content="linternamagica, Greasemonkey, flash replacement, video player, флаш замяна, видео, премахване " />
+
+
+    <link rel="stylesheet" href="css/screen.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="css/slimbox.css" type="text/css" media="screen" />
+
+    <link rel="icon" type="image/png" href="css/favicon.png" />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="css/favicon.ico" />
+
+    <script type="text/javascript" src="js/mootools.js"></script>
+    <script type="text/javascript" src="js/mootools-more.js"></script>
+    <script type="text/javascript" src="js/viewer.js"></script>
+    <script type="text/javascript" src="js/slimbox.js"></script>
+    <script type="text/javascript" src="js/page.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="content">
+	<div class="header">
+	  <h1>Linterna Mágica</h1>
+
+	  <p class="noshow">
+	    <a href="#translations">Разгледайте наличните преводи на тази страница</a>
+	    <a href="#toc">Разгледайте съдържанието</a>
+	    <a href="#what-is-it">Разгледайте първият раздел</a>
+	  </p>
+
+	  <a id="web-install-download" href="#download">Изтегляне <span>на версия 0.0.9-7</span></a>
+
+	  <p class="slogan">Гледайте уеб <span class="video">видео</span> клипове <span class="way">по напълно нов начин<span class="noshow">:</span></span> <span class="second-slogan-line1">„Не се нуждаете от проблясъци, </span><span class="second-slogan-line2">вълшебният фенер е разпален!“</span></p>
+
+	  <div id="translations">
+	    Други преводи на тази страница: <a title="English" href="index.html">English</a>
+	  </div>
+	  <div id="toc">
+	    <ul>
+	      <li><a href="#what-is-it">Какво е Linterna Mágica?</a></li>
+	      <li><a href="#why">Защо съществува?</a></li>
+	      <li><a href="#who">Кои са авторите на Linterna Mágica?</a></li>
+	      <li><a href="#Support">Поддръжка</a>
+		<ul>
+		  <li><a href="#browsers">Поддържани браузъри</a></li>
+		  <li><a href="#plugins">Поддържани приставки за видео клипове</a></li>
+		  <li><a href="#websites">Поддържани уеб страници</a></li>
+		  <li><a href="#not-supported">Уеб страници, които не се поддържат</a></li>
+		  <li><a href="#never">Определен браузър, операционна система или приставка за видео клипове не работи с Linterna Mágica. Възможно ли е да бъдат поддържани?</a></li>
+		</ul>
+	      </li>
+	      <li><a href="#license">Лиценз</a></li>
+	      <li><a href="#download">Изтегляния</a>
+	      <ul>
+		<li><a href="#download-stable">Стабилни версии</a></li>
+		<li><a href="#download-unstable">Нестабилни версии</a></li>
+		<li><a href="#download-svn">Изходен код от svn хранилището</a></li>
+		<li><a href="#download-util">Помощни скриптове</a></li>
+	      </ul>
+	      </li>
+	      <li><a href="#help">Документация</a>
+		<ul>
+		  <li><a href="#build">Компилиране на потребителския скрипт</a></li>
+		  <li><a href="#install">Инсталация</a></li>
+		  <li><a href="#config">Настройки</a></li>
+		  <li><a href="#config-include">Спиране на изпълнението на всяка страница</a></li>
+		</ul>
+	      </li>
+	      <li><a href="#screenshots">Снимки на екрана</a></li>
+	      <li><a href="#testing-plugins">Тестване на Linterna Mágica</a></li>
+	      <li><a href="#report-bugs">Докладване на грешки</a></li>
+	      <li><a href="#mailing-lists">Пощенски списъци</a></li>
+	      <li><a href="#news">Новини</a></li>
+	    </ul>
+	  </div>
+	</div>
+
+	<h2 id="what-is-it">Какво е Linterna Mágica?</h2>
+	<div class="hider">
+	  <div class="hider-content">
+	    <h3>Какво е Linterna Mágica?</h3>
+	    <p>Linterna Mágica <a id="pronounce"
+	    href="audio/linterna-magica-pronounce.ogg"><img alt="чуйте
+	    произношението" title="чуйте произношението"
+	    src="css/listen.png"/></a> е „малък“ (поне започна като
+	    такъв) скрипт, написан на езика JavaScript за разширението
+	    <a href="http://greasespot.net">Greasemonkey</a>. Задачата
+	    му е да претърсва уеб страници за флаш обекти с връзки към
+	    видео клипове. След това ги заменя с &lt;object&gt;
+	    елемент, който може да се обработва от <a
+	    title="Поддържани приставки" href="#plugins">приставка</a>
+	    за видео клипове. Програмата носи името на старинен
+	    прожекционен апарат – <a
+	    href="http://en.wikipedia.org/wiki/Magic_lantern_(projector)">Laterna
+	    Magica</a>. Оказа се, че вече има проект с такова име и се
+	    наложи да се използва испанският превод.</p>
+	    <h3 id="why">Защо съществува?</h3>
+
+	    <p>Краткият отговор – имах свободно време и ми беше любопитно дали ще се получи.</p>
+
+	    <p>По-дългият – приставките за флаш <a href="http://www.gnu.org/software/gnash/">Gnash</a> и <a href="http://swfdec.freedesktop.org">Swfdec</a> са <a href="http://www.gnu.org/philosophy/free-sw.bg.html">свободен софтуер</a>, но те не работят добре с флаш обектите за изпълнение на видео клипове на всяка уеб страница. Към това трябва да се добави и:</p>
+
+	    <ul>
+	      <li>Дори със свободни приставки, се изпълнява собственически софтуер под формата на ActionScript</li>
+	      <li>Дори свободните приставки използват прекалено много ресурси</li>
+	      <li>Флаш е собственическа (не е общодостъпна) технология</li>
+	      <li>Флаш не е уеб стандарт</li>
+	      <li>По-голямата част от флаш обектите в една страница съдържат безполезни данни</li>
+	    </ul>
+
+	    <p>Изпълнението на видео клипове в браузър е технически
+	    възможно, след появата на елемента &lt;object&gt; (около
+	    1999 г.; може би дори преди това?!). За да гледа видео
+	    клип в браузър, човек винаги има нужда от приставка
+	    (HTML5 малко променя това). Защо това трябва да е приставка
+	    за флаш?</p>
+
+	    <p>През по-голямата част от времето Gnash и Swfdec не са инсталирани на компютъра ми. Не ме вълнува флаш освен в редки случаи заради видео клипове. Изморих се да използвам скриптове написани на Bash/Perl/Python… за да изтеглям клипове и след това да ги гледам. Появи се Linterna Mágica.</p>
+
+	    <h3 id="who" >Кои са авторите на Linterna Mágica?</h3>
+	    <dl>
+	      <dt>Първоначално хрумване и програмиране:</dt>
+	      <dd><a href="http://www.e-valkov.org/">Ивайло Вълков</a>
+		<a href="mailto:Ивайло Вълков &lt;ivaylo@e-valkov.org&gt;?subject=Относно Linterna Mágica">&lt;ivaylo@e-valkov.org&gt;</a>
+	      </dd>
+	      <dt>Дизайн:</dt>
+	      <dd><a href="http://www.katsarov.org">Антон Кацаров</a>
+		<a href="mailto:Антон Кацаров &lt;anton@katsarov.org&gt;?subject=Относно Linterna Mágica">&lt;anton@katsarov.org&gt;</a>
+	      </dd>
+	    </dl>
+	  </div>
+	</div>
+
+	<h2 id="support">Поддръжка</h2>
+	<div class="hider">
+	  <div class="hider-content">
+
+	    <h3 id="browsers">Поддържани браузъри</h3>
+	    <p>Linterna Mágica е изпробвана и работи със следните браузъри:</p>
+	    <ul>
+	      <li><a href="http://projects.gnome.org/epiphany/">Epiphany</a>
+		<p id="ephy-note">Възможно е версиите на Epiphany по-стари от 2.30 да имат проблеми с Greasemonkey.</p>
+	      </li>
+	      <li>Свободни версии на Firefox
+		  <p id="ff-note">Версии на Firefox, които са свободен софтуер и поддържат разширението Greasemonkey, би трябвало да работят. Изпробвани са само  <a href="http://www.gnu.org/software/gnuzilla/" title="Свободна версия на Firefox поддържана от проекта GNU"><abbr title="GNU's Not Unix!">GNU</abbr> IceCat</a>,  <a href="http://trisquel.info/en/wiki/web-browser" title="Свободна версия на Firefox поддържана от Trisquel">Web Browser/ABrowser</a> и <span id="iceweasel" title="Свободна версия на Firefox поддържана от Debian">Iceweasel</span>.</p>
+	      </li>
+	      <li><a href="http://www.twotoasts.de/index.php?/pages/midori_summary.html">Midori</a>
+		 <p id="midori-note">
+		   Изпробвани са само версии 0.2.2 и 0.2.4. Има
+		   потвърждение от потребители, че версия 0.3.2 също
+		   работи.
+		 </p>
+	      </li>
+	    </ul>
+
+	    <h3 id="plugins">Поддържани приставки за видео клипове</h3>
+	    <p>Приставки за видео клипове, които поддържат „video/flv“ и „video/mp4“, би трябвало да работят без проблем. Някои приставки предоставят програмен интерфейс, който се използва в Linterna Mágica, за бутони за управление на видео клипа. Тази функционалност изисква промяна на изходния код, ако приставката не e обявена като поддържана. Възможно е да <a href="#config-controls">настроите</a> какви бутоните ще използвате – от приставката или от Linterna Mágica.</p> 
+
+	    <p>Linterna Mágica е изпробвана и работи със следните приставки:</p>
+
+	    <ul>
+	      <li><a href="http://projects.gnome.org/totem/">Totem plugin</a>. 
+		<p>Версии по-стари и равни на 2.30 нямат пълен програмен интерфейс за  бутони за управление на клипа. По-новите версии са поправени (<a href="https://bugzilla.gnome.org/show_bug.cgi?id=623790">#623790</a>, <a href="https://bugzilla.gnome.org/show_bug.cgi?id=618929">#618929</a>) и би трябвало да работят.</p>
+	      </li>
+	      <li><a href="http://videolan.org">VLC plugin</a></li>
+	      <li><a href="http://sites.google.com/site/kdekorte2/gecko-mediaplayer">gecko-mediaplayer plugin</a>
+		<p>Бележка: Имайте предвид, че gecko-mediaplayer
+		зависи от mplayer за изпълнение на видео
+		клипове. Програмата mplayer е свободен софтуер, но
+		може да зарежда и препоръчва кодери, които не са
+		свободен софтуер. Напълно свободната (като в свобода
+		на словото) дистрибуция на GNU/Linux, Trisquel
+		предоставя изчистена версия на mplayer.</p>
+		</li>
+	      <li><a href="http://xine-project.org">Xine plugin</a></li>
+	    </ul>
+
+	    <p>
+	      Вероятно тези приставки са достъпни във Вашата
+	      дистрибуция на GNU/Линукс като пакети.
+	    </p>
+
+	    <p id="plugins-tests">Можете да тествате приставките на
+	    Вашия браузър и инсталацията на Linterna Mágica на <a
+	    href="plugins-test-page.html">страницата за
+	    тестване</a>.</p>
+
+	    <h3 id="websites">Поддържани уеб страници</h3>
+
+	    <p>Linterna Mágica е програмирана по такъв начин, че е
+	    възможно да работи (и наистина го прави) със страници,
+	    които не са специално тествани и поддържани. Това се
+	    постига чрез регулярни изрази, шаблони и прилики между
+	    страниците за споделяне и публикуване на видео
+	    клипове. Основната идея е да е необходима незначителна
+	    промяна в изходния код, за да се поддържа нова страница –
+	    промени по регулярен израз, добавяне на адрес, от който да
+	    се извлече видео клипа и т.н. Стандартно Linterna Mágica се
+	    изпълнява на всяка страница, но е възможно това да не Ви
+	    допада. Прочетете <a href="#config-include">документацията</a>
+	    за да разберете как да спрете тази функционалност.</p>
+
+		<p>Някой от най-популярните страници за споделяне на видео клипове работят с Linterna Mágica:</p>
+		<ul>
+		  <li>youtube.com</li>
+		  <li>vimeo.com</li>
+		  <li>metacafe.com</li>
+		  <li>dailymotion.com</li>
+		  <li>blib.tv</li>
+		  <li>video.google.com (video.google.*)</li>
+		  <li>vbox7.bg (български)</li>
+		</ul>
+
+		<p>Съществуват повече от 30 уеб страници, намерени
+		чрез произволни търсения в Интернет, за които е
+		известно, че работят. Уеб страници, които съдържат
+		връзка към видео клипа някъде в документа (HTML или
+		JavaScript), или такава може да бъде извлечена чрез
+		някакъв идентификатор, би трябвало да работят. Ако
+		това не е така, вероятно много лесно могат да се
+		поддържат. Във файла WEBSITES от архива с изходния код
+		на Linterna Mágica, може да видите всички известни
+		работещи страници и по-подробна информация.</p>
+
+		<h3 id="not-supported" >Уеб страници, които не се поддържат</h3>
+
+		<p>Страници, които използват <a href="http://en.wikipedia.org/wiki/Real_Time_Messaging_Protocol"><abbr title="Real Time Messaging Protocol">RTMP</abbr></a>, за пренос на видео клипа, не се поддържат.</p>
+
+		<p>За момента флаш обекти разположени в отдалечени
+		страници не се поддържат. От версия 0.0.9 някои обекти
+		в отдалечени страници биват разпознати. За тях се
+		предоставя връзка към уеб страницата на видео
+		клипа.</p>
+
+		<h3 id="never">Определен браузър, операционна система или приставка за видео клипове не работи с Linterna Mágica. Възможно ли е да бъдат поддържани?</h3>
+
+	    <p>Единствено <a href="http://www.gnu.org/philosophy/free-sw.bg.html">свободен софтуер</a> ще бъде поддържан. Изрична
+	    съвместимост за несвободен софтуер няма да бъде
+	    предоставяна. Ако Linterna Mágica работи с несвободни
+	    програми, Вие сигурно сте голям „късметлия“. Да, това е сарказъм!</p>
+
+	  </div>
+	    </div>
+	  
+	    <h2 id="license" >Лиценз</h2>
+
+	    <div class="hider">
+	      <div class="hider-content">
+
+		<p>Linterna Mágica е свободен софтуер. Можете да я
+		разпространявате и/или променяте под условията на
+		Общия публичен лиценз на GNU (GNU GPL) – версия 3 на
+		лиценза или по-късна. Можете да прочетете лиценза във
+		файла COPYING от архива с изходния код на Linterna
+		Mágica или на уеб страницата на проекта GNU – <a
+		href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a>.</p>
+
+		<p>Всички поддържани браузъри и приставки се разпространяват като свободен софтуер.</p>
+
+	      </div>
+	    </div>
+	    <h2 id="download" >Изтегляния</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+	      <ul>
+		<li><a href="#download-stable">Стабилни версии</a></li>
+		<li><a href="#download-unstable">Нестабилни версии</a></li>
+		<li><a href="#download-svn">Изходен код от svn хранилището</a></li>
+		<li><a href="#download-util">Помощни скриптове</a></li>
+	      </ul>
+
+		<h4 id="download-stable">Стабилни версии</h4>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-7</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>15 юни 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Поправена поддръжка за Blip.tv. (Доклад за грешка <a
+			href="https://savannah.nongnu.org/bugs/?33556"> №33556</a>)
+		      </li>
+		      <li>
+			Добавена е поддръжка за клипове от Blip.tv в
+			отдалечени страница. Linterna Mágica стартира
+			видео клиповете от Blip.tv в отдалечени
+			страници направо в тях, благодарение на
+			програмния интерфейс (JSONP API) на
+			Blip.tv. Няма нужда да посещавате страницата
+			на клипа в Blip.tv.  (Задача <a
+			href="https://savannah.nongnu.org/task/?11062">№11062</a>)
+		      </li>
+		      <li>
+			Добавена е поддръжка за That Guy with the Glasses
+			(http://thatguywiththeglasses.com/), благодарение на
+			поддръжката на Blip.tv в отадлечени страници.
+		      </li>
+		      <li>
+			Добавена е поддръжка за The Onion
+			(http://theonion.com). (Потребителски доклад за грешка <a
+			href="https://savannah.nongnu.org/support/?107708">№107708</a>)
+		      </li>
+		      <li>
+			Поправка за видимостта на списъка с връзки за
+			високо качество в YouTube.  (Доклад за грешка
+			<a
+			href="https://savannah.nongnu.org/bugs/?33504">№33504</a>)
+		      </li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a id="web-install" href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.html">Потребителски скрипт (без компресия)</a> 
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.gz">Потребителски скрипт (компресиран с gzip)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.gz">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.bz2">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.gz">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.tar.bz2">Връзка без огледален сървър</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-6</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>24 май 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+                        Бележка: Вече са открити грешки. Прочетете
+                        раздела <a href="#rel-0096-note">новини</a>.
+                      </li>
+		      <li>
+			Клиповете в Dailymotion отново работят без да
+			е инсталирана приставката Gnash. (Доклад За Грешка <a
+			href="https://savannah.nongnu.org/bugs/?33324">№33324</a>)
+		      </li>
+		      <li>
+			Клипове от YouTube в отдалечени уеб страници,
+			вградени чрез youtube-nocookie.com би трябвало да
+			бъдат засичани. (Доклад За Грешка <a
+			href="https://savannah.nongnu.org/bugs/?33306">№33306</a>)
+		      </li>
+		      <li>
+			Бутонът на Linterna Mágica под открити клипове
+			в отдалечени страници, вече не би трябвало да
+			скрива изображения и текст от
+			страницата. (Доклад За Грешка <a
+			href="https://savannah.nongnu.org/bugs/?33303">№33303</a>)
+		      </li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-6.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-5</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>10 май 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Поправени връзки за високо качество в Dailymotion.
+		      </li>
+		     <li>Отстранено припокриване на уеб бутоните в
+		     страници на потребители и канали в YouTube.</li>
+		     <li>Възможност за гледане на цял екран с Totem и
+		     MPEG4/QuickTime файлове (например някои клипове в
+		     Blip.tv)</li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-5.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-4</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>26 април 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Версия за отстраняване на грешки. Поправени
+			уеб бутони в GNU IceCat 4 и други версии на
+			Firefox (<a
+			href="https://savannah.nongnu.org/bugs/index.php?33120">Доклад за грешка
+			№33120</a>)
+		      </li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-4.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-3</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>26 март 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Поправена поддръжка на YouTube. Добавена е
+			поддръжка за видео клипове в YouTube,
+			маркирани като обидни (<a
+			href="https://savannah.nongnu.org/bugs/index.php?32866">Доклад за грешка
+			№32866</a>)
+		      </li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-3.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-2</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>15 март 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+		      </li>
+		      <li>
+			Най-голямото подобрение е за страници на езици
+			изписвани отдясно наляво. (<a
+			href="https://savannah.nongnu.org/bugs/?32740">Доклад
+			за грешка №32740</a>)
+		      </li>
+
+		      <li>Връзки към уеб страницата вече не би
+		      трябвало да изпращат информация за страницата,
+		      която е преглаждана при използване на GNU IceCat
+		      и други версии на Firefox. (<a
+		      href="https://savannah.nongnu.org/bugs/?32728">Доклад
+		      за грешка №3272</a>)
+		      </li>
+		      <li>
+			Подобрения в скрипта за обновления (<a
+			href="https://savannah.nongnu.org/bugs/?32764">Доклад
+			за грешка №32764</a>).
+		      </li>
+		      <li>
+			Добавена е поддръжка за youtube-nocookie.com
+		      </li>
+
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-2.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9-1</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>04 март 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			Настъпиха промени в YouTube точно след като
+			беше публикувана версия 0.0.9. Тази версия е
+			основно за поправка на поддръжката на YouTube.
+		      </li>
+		      
+		      <li>
+			Страници отворени през HTTPS работят.
+		      </li>
+		      <li>Стандартният интервал за проверка за нови
+		      версии е настроен на една седмица.</li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-1.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.9</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>01 март 2011</dd>
+		  <dt>Описание:</dt>
+		  <dd>
+		    <ul>
+		      <li>Отстранено е блокирането на GNU IceCat и
+		      Abrowser в YouTube при анализиране на скриптове
+		      (без Gnash/Swfdec). Други версии на Firefox би
+		      трябвало също да работят. Би трябвало да можете
+		      да гледате YouTube във всеки поддържан браузър
+		      без Gnash/Swfdec.</li>
+		      <li>Не е необходимо да имате HTML5 поддръжка или
+		      Gnash/Swfdec в GNU IceCat и Abrowser при
+		      посещаване на Vimeo. </li>
+		      <li>Добавена е поддръжка за публичните видео
+		      клипове във Facebook. Ако използват същата
+		      логика и за клиповете достъпните след
+		      регистрация, Linterna Mágica, би трябвало да
+		      работи и с тях. Никога не съм имал регистрация
+		      във Facebook и не смятам да си правя само за да
+		      тествам. За клиповете достъпни след регистрация,
+		      разчитайте единствено на милост от страна на
+		      Facebook.</li>
+		      <li>Поправена поддръжка за Dailymotion. Клипове
+		      от отдалечени страници публикувани в Dailymotion,
+		      не работят. Така беше и в предни версии.</li>
+		      <li>Поправена е поддръжката на Vimeo за клипове
+		      кодирани чрез MPEG4 при използване на
+		      приставката Totem.</li>
+
+		      <li>
+			Основната промяна от страна на разработката, е
+			че изходният код е разделен на файлове с
+			JavaScript, CSS и изображения.
+			Потребителският скрипт се компилира чрез make,
+			grep, sed, base64 (и други инструменти от
+			пакета GNU Coreutils). Това означава, че
+			изходният код и потребителският скрипт вече не
+			са едно и също нещо. Разделянето ще подобри
+			поддръжката. Също така, е една стъпка по-близо
+			до самостоятелни разширения за всеки
+			браузър. Това е една шантава идея, която
+			имам. Тя ще ни даде по-голяма свобода и
+			възможности в сравнение с потребителския
+			скрипт.
+		      </li>
+
+		      <li>Добавена е проверка за нови версии. Версия
+		      0.0.9 на Linterna Mágica ще Ви уведоми, когато
+		      има ново издание. Можете да спрете тази
+		      възможност или да зададете желано от Вас време
+		      за проверка за нови версии.</li>
+		      <li>Обекти с флаш разположени в отдалечени
+		      страници и съдържащи видео клипове от Vimeo,
+		      YouTube, Dailymotion и Vbox7 се разпознават. За
+		      тях се добавя връзка към уеб страницата на
+		      клипа.</li>
+
+		      <li>Добавена е възможност за преглед на
+		      съобщенията за отстраняване на грешки през
+		      интерфейса на Linterna Mágica.</li>
+		      <li>Други промени, които бяха прекалено много за
+		      запомняне и не са били записвани.</li>
+		      <li>Потребителският скрипт е малко
+		      по-малък. Това се постигна, чрез премахване на
+		      коментарите и оптимизиране на вложените
+		      изображения в PNG формат, но добавянето на нов
+		      код направи оптимизацията незначителна.</li>
+		      <li>Версия 0.0.9 e в <a
+		      href="http://savannah.gnu.org/task/?10874">процедура
+		      по приемане</a> на сървърите на <a
+		      href="http://savannah.gnu.org">Savannah</a>.
+		      Процесът започна с версия 0.0.8-2, но се застъпи
+		      с новото издание. Ако бъде приет, проектът ще
+		      има достъп до пощенски списъци и система за
+		      докладване на грешки. Възможно е дори уеб
+		      страницата да се премести там.</li>
+		    </ul>
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.8-2</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>18 декември 2010</dd>
+		  <dt>Описание:</dt>
+		  <dd>Версия с поправена поддръжка на YouTube.</dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-2.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.8-1</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>24 септември 2010</dd>
+		  <dt>Описание:</dt>
+		  <dd>Поправки на документацията. Няма промени и нови функционалности в изходния код.</dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-1.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8-1.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>0.0.8</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>28 август 2010</dd>
+		  <dt>Описание:</dt>
+		  <dd>Това е първата общодостъпна и стабилна версия.</dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.user.js.html">Потребителски скрипт (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.user.js.gz">Потребителски скрипт (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.user.js.bz2">Потребителски скрипт (компресиран с bzip2)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.tar.gz">Изходен код и документация (tar архив компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.8.tar.bz2">Изходен код и документация (tar архив компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+		<dl>
+		  <dt>Версии:</dt>
+		  <dd>от 0.0.1 до 0.0.7</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>Не са публикувани</dd>
+		  <dt>Описание:</dt>
+		  <dd>Версии за тестване и разработка</dd> 
+		  <dt>Връзки:</dt>
+		  <dd>Не са налични</dd>
+		</dl>
+
+		<h4 id="download-unstable">Нестабилни версии</h4>
+
+		<dl>
+		  <dt>Версия:</dt>
+		  <dd>Ежедневни компилации от svn</dd>
+		  <dt>Дата на публикуване:</dt>
+		  <dd>Всеки ден след 08:05 (часови зони EET и EEST)</dd>
+		  <dt>Описание:</dt>		  
+		  <dd>
+		    Тези версии се компилират автоматично от svn
+		    хранилището и съдържат последните поправки и
+		    нововъведения. Публикуват се само потребителските
+		    скриптове.
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.html">Потребителски скрипт. Версия от trunk (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.gz">Потребителски скрипт. Версия от trunk (компресиран с gzip)</a>  <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.gz">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.bz2">Потребителски скрипт. Версия от trunk (компресиран с bzip2)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-vSVN-trunk.user.js.bz2">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.html">Потребителски скрипт. Версия от стабилното разклонение в хранилището (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.gz">Потребителски скрипт. Версия от стабилното разклонение в хранилището (компресиран с gzip)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.gz">Връзка без огледален сървър</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.bz2">Потребителски скрипт. Версия от стабилното разклонение в хранилището (компресиран с bzip2)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-vSVN-stable-branch.user.js.bz2">Връзка без огледален сървър</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+		<p>
+		<span class="pay-attention-text">
+		  Ежедневните компилации са нестабилни!!! Дори
+		  компилациите от стабилното разклонение може да се
+		  смятат за нестабилни. Ако е възможно, използвайте
+		  стабилна версия от списъка със <a
+		  href="#download-stable">стабилни версии</a>.</span>
+		</p>
+		<p>
+		  Когато достатъчно грешки бъдат поправени в
+		  стабилното разклонение, се издава нова версия за
+		  отстраняване на грешки – например 0.0.9-4. Това
+		  разклонение е достатъчно стабилно, за да се
+		  използва, но ако е възможно, използвайте стабилна
+		  версия.
+		</p>
+		<p>
+		  Версията в trunk се разработва активно.
+		</p>
+		<p>
+		  Ако решите да използвате нестабилна версия, е
+		  препоръчително да изключите всяка друга инсталирана
+		  версия на Linterna Mágica. Ако версията на
+		  разширението Greasemonkey или реализацията за
+		  потребителски скриптове на браузъра не позволяват
+		  изключване на скриптове, премахнете инсталираната
+		  версия на Linterna Mágica. Нестабилните версии не
+		  проверяват за нови версии, дори когато са настроени
+		  да го правят.
+		</p>
+
+		<h4 id="download-svn">Изходен код от svn хранилището</h4>
+		
+		<p>
+		  Може да изтеглите изходния код на всяка версия от <a
+		  href="http://svn.savannah.nongnu.org/viewvc/?root=linterna-magica">svn
+		  хранилището</a> на <a
+		  href="https://savannah.nongnu.org/projects/linterna-magica/">страницата
+		  на проекта в Savannah</a>.
+		</p>
+		
+		<p>
+		  За да изтеглите версията в активна разработка използвайте:
+		</p>
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/trunk linterna-magica-trunk
+		  </code>
+		</pre>
+
+		<p>Версията в trunk никога не проверява за нови версии.</p>
+
+		<p>
+		  За да изтеглите последните промени за определена
+		  версия (в примера 0.0.9) използвайте:
+		</p>
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/branches/0.0.9 linterna-magica-0.0.9
+		  </code>
+		</pre>
+
+		<p>
+		  Всяка версия в branches съдържа последните
+		  поправки за разклонението. Версията на Linterna
+		  Mágica е равна на версията на последната публикувана
+		  (или предстояща такава) версия за отстраняване на
+		  грешки.  Това е последната, а не първата издадена
+		  версия от разклонението.
+		</p>
+
+		<p>
+		  За да изтеглите определена версия за отстраняване на
+		  грешки (в примера 0.0.9-3) използвайте:
+		</p>
+
+		<pre>
+		  <code>
+    svn co svn://svn.savannah.nongnu.org/linterna-magica/tags/0.0.9-3 linterna-magica-0.0.9-3
+		  </code>
+		</pre>
+
+		<p>
+		  Версиите в tags представляват стабилните издания.
+		</p>
+
+		<h4 id="download-util">Помощни скриптове</h4>
+		<dl>
+		  <dt>Скрипт:</dt>
+		  <dd>Лични настройки за Linterna Mágica</dd>
+		  <dt>Описание:</dt>		  
+		  <dd>
+		  Съхранявайте настройките си в отделен потребителски
+		  скрипт. По този начин те ще се запазят, когато бъде
+		  инсталирана нова версия.  Този скрипт работи с
+		  компилации от trunk версиите в хранилището и версии
+		  по-нови от 0.0.10 (все още непубликувана).
+		  </dd>
+		  <dt>Връзки:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica_user_config.user.js.html">Потребителски скрипт/изходен код (без компресия)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica_user_config.user.js.gz">Потребителски скрипт/изходен код (компресиран с gzip)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica_user_config.user.js.bz2">Потребителски скрипт/изходен код (компресиран с bzip2)</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
+
+	      </div>
+	    </div>
+	    <h2 id="help">Документация</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+		
+		<h3 id="build">Компилиране на потребителския скрипт</h3>
+
+		<p>
+		  От версия 0.0.9 на Linterna Mágica нататък,
+		  потребителският скрипт трябва да се компилира. За
+		  целта са Ви необходими следните пакети:
+		</p>
+
+		<ul>
+		  <li> GNU make </li>
+		  <li> GNU sed </li>
+		  <li> GNU grep</li>
+		  <li> GNU bash</li>
+		  <li> GNU Coreutils
+		  <ul>
+		    <li>ls; cp; rm; cat; tac; head; tail; cut; tr;
+		    sort; uniq; base64; basename; mktemp; test; echo;
+		    chmod</li>
+		  </ul>
+		  </li>
+		</ul>
+
+		<p>
+		  За да компилирате потребителския скрипт, през
+		  терминал отидете в папката, където е изходния код на
+		  Linterna Mágica и въведете:
+		</p>
+
+		<pre>
+		  <code>
+     make
+		  </code>
+		</pre>
+
+		<p>
+		  Ако процесът приключи успешно, накрая би трябвало да
+		  видите следното съобщение:
+		</p>
+
+		<pre>
+		  <q>
+
+  linternamagica.user.js is ready.
+		  </q>
+		</pre>
+
+		<p>
+		  За да премахнете всички създадени файлове без
+		  потребителския скрипт, въведете:
+		</p>
+
+		<pre>
+		  <code>
+     make clean
+		  </code>
+		</pre>
+
+		<p>
+		  За да премахнете всички създадени файлове заедно с
+		  потребителския скрипт, въведете:
+		</p>
+
+		<pre>
+		  <code>
+     make distclean
+		  </code>
+		</pre>
+
+		<h3 id="install">Инсталация</h3>
+
+		<p>Ако знаете как да инсталирате потребителски скриптове за браузъра
+		  си, спокойно можете да прескочите до раздела
+		  с <a href="#config">настройки</a>.</p>
+
+		<p>Най-напред инсталирайте разширението Greasemonkey
+		за браузъра, който използвате и го включете. За
+		Epiphany то е част от
+		пакета <a href="http://projects.gnome.org/epiphany/extensions">Epiphany-extensions</a>. За
+		версии на Firefox, които са свободен софтуер посетете
+		страницата на
+		разширението <a href="http://www.greasespot.net/">Greasemonkey</a>.</p>
+
+		<p>Вероятно тези разширения са достъпни във Вашата
+		  дистрибуция на GNU/Линукс като пакети.
+		</p>
+
+		<p>После инсталирайте приставката за видео клипове,
+		която предпочитате.
+		</p>
+
+		<h3>Инсталация през браузъра</h3>
+		<p>
+		  Въведете в адресното поле на браузъра пътя до папката, където сте изтеглили Linterna Mágica:
+		</p>
+		  <pre>
+		    <code>
+    file:///home/user/linterna-magica/
+		    </code>
+		  </pre>
+		<p>
+		  Можете също да го заредите през терминал:
+		</p>
+		<pre>
+		  <code>
+    epiphany file:///home/user/linterna-magica/
+		  </code>
+		</pre>
+		<p>или</p>
+		  <pre>
+		    <code>
+    abrowser file:///home/user/linterna-magica/
+		    </code>
+		    </pre>
+		<p>или</p>
+		<pre>
+		  <code>
+    icecat file:///home/user/linterna-magica/
+		  </code>
+		</pre>
+		<p>
+		  Натиснете с десния бутон на мишката потребителския скрипт и от менюто изберете:
+		</p>
+		<dl>
+		  <dt>За Epiphany:</dt>
+		  <dd>„Инсталиране на потребителски скрипт“</dd>
+		  <dt>За GNU IceCat и други свободни версии на Firefox:</dt>
+		  <dd>„View User Script Source“. В новият прозорец натиснете бутона „Install“.</dd>
+		  <dt>За Midori:</dt>
+		  <dd>Версии 0.2.2 и 0.2.4 на Midori не поддържат
+		  инсталиране на потребителски скриптове през
+		  браузъра.
+		  </dd>
+		</dl>
+
+		<p>
+		  Също така, можете да инсталирате скрипта, като
+		  натиснете с десния бутон на
+		  мишката връзката „Потребителски скрипт (без компресия)“ в
+		  раздела <a href="#download">Изтегляния</a>.
+		</p>
+
+
+		<h3>Инсталация през терминал</h3>
+		<p>Друг начин да инсталирате потребителския скрипт, е да го копирате през терминал.</p>
+
+		<h4>За Epiphany:</h4>
+		    <pre>
+		      <code>
+    cp linternamagica.user.js ~/.gnome2/epiphany/extensions/data/greasemokey/linterna_magica.user.js
+		      </code>
+		    </pre>
+
+
+		<h4>За GNU IceCat:</h4>
+		<pre>
+		  <code>
+  mkdir ~/.gnuzilla/icecat/profile/gm_scripts/linterna_magica/
+  cp linternamagica.user.js ~/.gnuzilla/icecat/profile/gm_scripts/linterna_magica/linterna_magica.user.js
+		  </code>
+		</pre>
+
+		  <h4>За други версии на Firefox, които са свободен софтуер:</h4>
+		<pre>
+		  <code>
+  mkdir ~/.mozilla/firefox/profile/gm_scripts/linterna_magica/
+  cp linternamagica.user.js ~/.mozilla/firefox/profile/gm_scripts/linterna_magica/linterna_magica.user.js
+		  </code>
+		</pre>
+
+		<h4>За Midori:</h4>
+		<pre>
+		  <code>
+    mkdir ~/.local/share/midori/scripts/
+    cp linternamagica.user.js ~/.local/share/midori/scripts/linterna_magica.user.js
+		  </code>
+		</pre>
+
+		<h3 id="config">Настройки</h3>
+
+		  <p>Възможно е да настроите някои от
+		  функционалностите на Linterna Mágica. Единственият
+		  начин (за момента), да направите това е да промените
+		  кода на потребителския скрипт. Отворете файла с
+		  потребителския скрипт и потърсете за „<code>var
+		  linterna_magica_options</code>“. Това е програмен
+		  обект на езика JavaScript, които съдържа настройките
+		  във формат "настройка":"стройност":
+		  </p>
+
+		<pre>
+		  <code>
+ var linterna_magica_options =
+ {
+    "debug": 1,
+    "log_to": "web",
+    "updates": "1w",
+    "priority": "self",
+    "autostart": "off",
+    "controls": "self",
+    "cookies":  "restore",
+    "wait_dailymotion": "off",
+ };
+		  </code>
+		</pre>
+
+		<p>Възможни са следните настройки:</p>
+		<dl>
+		  <dt>debug</dt>
+		  <dd>Дали в конзолата да се показват съобщения за отстраняване на грешки.
+		    <dl>
+		      <dt>0</dt>
+		      <dd>Да не се отпечатват съобщения (стандартно)</dd>
+		      <dt>1..5</dt>
+		      <dd>Да се отпечатват съобщения</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-log-to">log_to</dt>
+		  <dd>Къде да се отпечатват съобщенията за отстраняване на грешки, когато debug не е нула.
+		    <dl>
+		      <dt>web</dt>
+		      <dd>Да се отпечатват в уеб страницата (стандартно)</dd>
+		      <dt>console</dt>
+		      <dd>Да се отпечатват в конзолата за грешки на браузъра</dd>
+		    </dl>
+		  </dd>
+		  <dt id="config-updates">updates</dt>
+		  <dd>Дали Linterna Mágica да проверява и уведомява за за нови версии.
+		  <dl>
+		      <dt>off/disabled/no/never/false/0</dt>
+		      <dd>Без проверка.</dd>
+
+		      <dt>&lt;време&gt;&lt;вид&gt;</dt>
+		      <dd>Проверка през интервал. (стандартно 1w)
+
+		      <dl>
+			<dt>&lt;време&gt;</dt>
+			<dd>положително цяло число</dd>
+			<dt>&lt;вид&gt;</dt>
+			<dd>d/w/m/y
+			<dl>
+			  <dt>d</dt>
+			  <dd>ден</dd>
+			  <dt>w</dt>
+			  <dd>седмица</dd>
+			  <dt>m</dt>
+			  <dd>месец</dd>
+			  <dt>y</dt>
+			  <dd>година</dd>
+			</dl>
+			</dd>
+		      </dl>
+		      </dd>
+		  </dl>
+
+		  </dd>
+
+		  <dt>priority</dt>
+		  <dd>Тази настройка указва дали Linterna Mágica ще заменя откритите обекти.
+		    <dl>
+		      <dt>self</dt>
+		      <dd>Замяна на флаш обектите (стандартно)</dd>
+		      <dt>plugin</dt>
+		      <dd>Ще се използва Gnash/Swfdec. Бутон след флаш обекта включва Linterna Mágica.</dd>
+		    </dl>
+		  </dd>
+
+		  <dt>autostart</dt>
+		  <dd>Автоматично изпълнение. Ако обектите са няколко, само в първия ще започне изпълнение.
+		    <dl>
+		      <dt>on/enabled/true</dt>
+		      <dd>Автоматично изпълнение на клипа (стандартно)</dd>
+		      <dt>off/disabled/false</dt>
+		      <dd>Без автоматично изпълнение</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-controls">controls</dt>
+		  <dd>Бутони за управление на клипа 
+		    <dl>
+		      <dt>self</dt>
+		      <dd>Използване на бутоните на Linterna Mágica (стандартно)</dd>
+		      <dt>plugin</dt>
+		      <dd>Използване на бутоните на приставката за видео клипове.</dd>
+		    </dl>
+		  </dd>
+		  <dt id="config-cookies">cookies</dt>
+		  <dd>Обработка на
+		    бисквитки. <span class="pay-attention-text">Прочетете</span> <a href="#config-note-cookies">
+		    „Бележка относно бисквитките“</a>, по-долу.
+		    <dl>
+		      <dt>delete</dt>
+		      <dd>Бисквитките ще бъдат изтрити</dd>
+		      <dt>restore</dt>
+		      <dd>Извличане и възстановяване на бисквитки (стандартно)</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-dm-wait">wait_dm</dt>
+		  <dd>Време за изчакване преди обработка на
+		  Dailymotion. В случай на проблеми увеличете
+		  стойността.
+		    <dl>
+		      <dt>off/no/disabled/false/0</dt>
+		      <dd> Да не се изчаква (стандартно)</dd>
+		      <dt>&lt;цяло число&gt;</dt>
+		      <dd>Да се изчаква &lt;цяло число&gt; милисекунди. 1 s = 1000 ms.</dd>
+		    </dl>
+		  </dd>
+
+
+		</dl>
+
+	      <h3 id="config-note-cookies">Бележка относно бисквитките</h3>
+
+	      <p>
+		Поддръжката за YouTube и Dailymotion се осъществява по
+		начин избягващ бисквитките. Заявките с бисквитки
+		връщат неизползваеми за Linterna Mágica връзки към
+		видео клипове.
+	      </p>
+	      <p>
+		Първо бисквитките се премахват като им се задават дати
+		за валидност в миналото. Прави се заявка на заден план
+		(XMLHttpRequest) за страницата с видео клипа (например
+		watch?v=x). Извличат се необходимите данни и се
+		създава заместващ обект за възпроизвеждане на
+		видео. Стойностите на бисквитките могат да бъдат
+		извлечени преди заявката и след това да бъдат
+		възстановени, но не и първоначалните им дати за
+		валидност. Възстановените бисквитки ще загубят
+		валидност при затваряне на браузъра. Решение може да
+		повреди някои функционалности в поддържаните по този
+		начин страници. Например вход/любими клипове/скоро
+		преглеждани и др. Браузърът автоматично ще зададе нови
+		стойности на някои от бисквитките чрез заявката на
+		заден план.
+	      </p>
+
+	      <p>
+		За Dailymotion може да настроите време за
+		изчакване. Докато се изпробваше това решение на
+		страницата, се появяваха проблеми, когато заявката на
+		заден план се осъществяваше прекалено рано. Изглежда,
+		че от страницата не се записваха всички бисквитки и
+		съответно не се изчистваха от Linterna Mágica преди
+		заявката. По-късно решението работеше без
+		изчакване. Ако имате проблеми с Dailymotion, увеличете
+		стойността на "wait_dm".
+	      </p>
+		
+		<h3 id="config-include">Спиране на изпълнението на всяка страница</h3>
+
+		<p>Стандартно Linterna Mágica се изпълнява на всяка
+		  страница. Възможно е тази функционалност да не ви
+		  харесва.  Можете да настроите програмата да се
+		  изпълнява само на някои страници. Отворете файла с
+		  изходния код, и търсете за „// @include
+		  http://*“. Премахнете този ред и добавете подобен
+		  фрагмент за всяка страница, на която искате да
+		  използвате Linterna Mágica:</p>
+
+		<pre>
+		  <code>
+ // @include http://example.org
+ // @include http://example2.org
+ ...
+ // @include http://exampleN.org
+		  </code>
+		</pre>
+	      </div>
+	    </div>
+
+	    <h2 id="screenshots" >Снимки на екрана</h2>
+		<div id="gallery">
+		  <a href="images/youtube.png"><img  title="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" alt="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" src="img/youtube.png" /></a>
+		</div>
+	    <div class="hider">
+	      <div class="hider-content">
+		<div id="gallery-static">
+		  <a rel="lightbox-linterna-magica" href="images/youtube.png"><img  title="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" alt="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" src="img/youtube.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/googlevideo.png"><img title="Снимка на екрана от video.google.com: Ричард Столман - Движението за свободен софтуер и операционната система GNU/Linux" alt="Снимка на екрана от video.google.com: Ричард Столман - Движението за свободен софтуер и операционната система GNU/Linux" src="img/googlevideo.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/vimeo.png"><img title="Снимка на екрана от vimeo.com: Стивън Фрай за свободния софтуер" alt="Снимка на екрана от vimeo.com: Стивън Фрай за свободния софтуер" src="img/vimeo.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/bliptv.png"><img title="Снимка на екрана от blip.tv: Уве Херман – Coreboot hacking. Запояване на PLCC гнездо наВашата дънна платка" alt="Снимка на екрана от blip.tv: Уве Херман – Coreboot hacking – Запояване на PLCC гнездо на  Вашата дънна платка" src="img/bliptv.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/dailymotion.png"><img title="Снимка на екрана от dailymotion.com: Big Buck Bunny" alt="Снимка на екрана от dailymotion.com: Big Buck Bunny" src="img/dailymotion.png" /></a>
+		  <a rel="lightbox-linterna-magica" href="images/vbox7.png"><img title="Снимка на екрана от vbox7.com: Elephants Dream" alt="Снимка на екрана от vbox7.com: Elephants Dream" src="img/vbox7.png" /></a>
+		</div>
+	      </div>
+	    </div>
+
+  
+	    <h2 id="testing-plugins">Тестване на Linterna Mágica</h2>
+	    <div class="hider">
+	     <div class="hider-content">
+	        <p>Можете да тествате приставките
+	        на Вашия браузър и инсталацията на Linterna Mágica на <a
+	        href="plugins-test-page.html">страницата за
+	        тестване</a>.</p>
+	     </div>
+	    </div>
+
+	    <h2 id="report-bugs">Докладване на грешки</h2>
+	    <div class="hider">
+	     <div class="hider-content">
+	        <p>Можете да <a
+	        href="https://savannah.nongnu.org/support/?func=additem&amp;group=linterna-magica"
+	        >докладвате</a> 
+		<a href="https://savannah.nongnu.org/support/?group=linterna-magica">грешки</a> на <a
+	        href="https://savannah.nongnu.org/projects/linterna-magica">страницата
+	        на проекта</a> в Savannah. За целта използвайте „Tech
+	        Support Manager“/„Support“. Разделът „Bugs“ е само за
+	        разработчици.
+		</p>
+	     </div>
+	    </div>
+
+	    <h2 id="mailing-lists">Пощенски списъци</h2>
+	    <div class="hider">
+	     <div class="hider-content">
+	        <p>Пощенските списъци са достъпни в раздела  „<a
+	        href="https://savannah.nongnu.org/mail/?group=linterna-magica">Mailing
+	        lists</a>“ на страницата на проекта в Savannah.
+		</p>
+	     </div>
+	    </div>
+
+	    <h2 id="news">Новини</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+
+		<h4>15 юни 2011</h4>
+		<ul>
+		  <li>
+		    Излезе версия 0.0.9-7 на Linterna Magica. Пълна
+		    информация за версията има в раздела „Изтегляния“.
+		  </li>
+		  <li>
+		    Най-после Linterna Magica се премести изцяло на
+		    сървърите на Savannah. Уеб страницата е преместена
+		    там. Беше намерено решение за отчитане на
+		    статистики за изтеглянията на JavaScript файлове
+		    (потребителски скриптове), така че преместването е
+		    възможно.
+		  </li>
+		  <li>
+		    Огледалните сървъри на Savannah обновяват
+		    файловете от раздела „Изтегляния“ до 24 часа. Ако
+		    имате проблем с изтеглянето, използвайте бутона
+		    „Връзка без огледален сървър“.
+		  </li>
+		</ul>
+		<h4 id="rel-0096-note">09 June 2011</h4>
+                <ul>
+                  <li>Открити са <a
+                  href="https://savannah.nongnu.org/bugs/?33505">няколко</a>
+                  <a
+                  href="https://savannah.nongnu.org/bugs/?33504">грешки</a>
+                  във версия 0.0.9-6. Ако сте открили други и ги
+                  докладвате, ще бъдат отстранени във версия 0.0.9-7.
+                  </li>
+                  <li>
+                    Версиите за отстраняване на грешки се публикуват
+                    във Вторник (часова зона EET/EEST).
+                  </li>
+                </ul>
+
+
+		<h4>24 май 2011</h4>
+		<ul>
+		  <li>
+		    Излезе версия 0.0.9-6 на Linterna Magica. Пълна
+		    информация за версията има в раздела „Изтегляния“.
+		  </li>
+		</ul>
+
+
+		<h4>10 май 2011</h4>
+		<ul>
+		  <li>
+		    Излезе версия 0.0.9-5 на Linterna
+		    Mágica. Поправени връзки за високо качество в
+		    Dailymotion. Достъпни уеб бутони в
+		    YouTube. Възможност за цял екран с Totem и MPEG4
+		    клипове.
+		  </li>
+		  <li>
+		    Преди около седмица бяха добавени нови възможности
+		    за изтегляне. Можете да изтегляте автоматично
+		    компилирани версии от хранилището. Прегледайт е
+		    раздела „<a href="#download">Изтелгяния</a>“.
+		  </li>
+		</ul>
+
+		<h4>26 април 2011</h4>
+		<ul>
+		  <li>
+		    Излезе версия 0.0.9-4 на Linterna
+		    Mágica. Поправени уеб бутони в GNU IceCat 4 и
+		    други версии на Firefox.
+		  </li>
+		</ul>
+
+		<h4>26 март 2011</h4>
+		<ul>
+		  <li>
+		    Излезе версия 0.0.9-3 на Linterna Mágica.
+		  </li>
+		</ul>
+		<h4>15 March 2011</h4>
+		<ul>
+		  <li>
+		    Проектът вече се намира на сървърите на
+		    Savannah. Вижте <a href="https://savannah.nongnu.org/projects/linterna-magica">страницата на
+		    проекта</a> на <a
+		    href="https://savannah.nongnu.org">Savannah</a>. Там
+		    има пощенски списък на потребителите, система за
+		    докладване на грешки и svn хранилище за изходния
+		    код. Уеб страницата, все още не е преместена там и
+		    не сигурно дали изобщо ще бъде.
+		  </li>
+		  <li>
+		    Излезе версия 0.0.9-2 на Linterna Mágica.
+		  </li>
+            </ul>
+		<h4>04 март 2011</h4>
+                <ul>
+		  <li>
+			Настъпиха промени в YouTube точно след като
+			беше публикувана версия 0.0.9. Публикуване е
+			версия 0.0.9-1 с поправена поддръжка на
+			YouTube.
+		      </li>
+                </ul>
+
+		<h4>01 март 2011</h4>
+		<ul>
+ 		  <li>След близо месец разработка и отстраняване на
+		  грешки, излезе версия 0.0.9 на Linterna
+		  Mágica. Много нови благинки. Приятно гледане!</li>
+		</ul>
+		<h4>13 февруари 2011</h4>
+		<ul>
+		  <li>Новата версия ще излезе скоро.</li>
+		</ul>
+		<h4>18 декември 2010</h4>
+		<ul>
+      		  <li>Излезе версия 0.0.8-2 на Linterna Mágica. YouTube отново работи.</li>
+		  <li>Има <a href="#config-cookies">нова
+		  настройка</a>. <span class="pay-attention-text">Прочетете</span>
+		  документацията.</li>
+		</ul>
+		<h4>10 декември 2010</h4>
+		<ul>
+      		  <li>Linterna Mágica вече не работи в Youtube. Очаквайте скоро поправена версия.</li>
+		  <li>Вече имаме група в <a href="http://identi.ca/group/linternamagica">identi.ca</a></li>
+		</ul>
+		<h4>24 септември 2010</h4>
+		<ul>
+		  <li>Добавена
+		  е <a href="plugins-test-page.html">страница за
+		  тестване</a> в
+		  раздела <a href="#plugins-tests">поддръжка</a>.</li>
+		  <li>Добавени са напътствия за GNU IceCat в
+		  раздела <a href="#help">документация</a>.</li>
+		</ul>
+	      </div>
+	    </div>
+
+	    <!-- <h2 id="identica-flow">Последни бележки в Identi.ca</h2> -->
+	    <!-- <div class="hider"> -->
+	    <!--   <div id="identica-content" class="hider-content"> -->
+	    <!--   </div> -->
+	    <!-- </div> -->
+      </div>
+
+	  <div class="footer">
+	    <p class="identica identica-bg">
+	      <a href="http://identi.ca/group/linternamagica">Последвайте ни в Identi.ca</a>
+	    </p>
+	    <address>Автор: <a href="http://www.e-valkov.org/">Ивайло Вълков</a>
+	      <a href="mailto:Ивайло Вълков &lt;ivaylo@e-valkov.org&gt;?subject=Относно Linterna Mágica">&lt;ivaylo@e-valkov.org&gt;</a>
+	    </address>
+	      <address>
+		Дизайн: <a href="http://www.katsarov.org">Антон Кацаров</a>
+		<a href="mailto:Антон Кацаров &lt;anton@katsarov.org&gt;?subject=Относно Linterna Mágica">&lt;anton@katsarov.org&gt;</a>
+		</address>
+	    <p>
+	      <a href="http://validator.w3.org/check?uri=referer" title="Valid xHTML 1.0 Strict"> <span>XHTML</span> </a>
+	    </p>
+
+	    <div id="donate">
+	    <div class="donation-method donate-paypal">
+	      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" >
+		<p>
+		  <input type="hidden" name="cmd" value="_s-xclick" />
+		  <input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----MIIHNwYJKoZIhvcNAQcEoIIHKDCCByQCAQExggEwMIIBLAIBADCBlDCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb20CAQAwDQYJKoZIhvcNAQEBBQAEgYCoObb/t6e1W+HbKObvWCTK7avdeJLtoDnw2D7myb7A8MFS16S32eDnTnbh+kYIvT5Vsr6vfT7O/X/aeqjJkXla11wvWC0sUokfcAFayNnVyVo3hL9URzUufdkC+FkFzEz6ZACnapgFu4seNf3jQbqMF9uyV2qsCU024fc5C3obnzELMAkGBSsOAwIaBQAwgbQGCSqGSIb3DQEHATAUBggqhkiG9w0DBwQI4hdysotO+iCAgZA7PvqrRERGoG+yjAfSBB2QlBWoc+rqm6wXF12z023FtM+JzlES1n9ydvW7A7aRGk9JjqdQ13bGk1UDk9Hixv++/F/tX7eDg1A5HwY7PDCr9kkLFjb3J3frW2MlsmqGRBA5M6z2NA8FSHwMi/0nvYHdnwNaiNM7yDSG2BB+AAlOFOe92L0qhyEtQsQ2DSFmo+KgggOHMIIDgzCCAuygAwIBAgIBADANBgkqhkiG9w0BAQUFADCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb20wHhcNMDQwMjEzMTAxMzE1WhcNMzUwMjEzMTAxMzE1WjCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb20wgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAMFHTt38RMxLXJyO2SmS+Ndl72T7oKJ4u4uw+6awntALWh03PewmIJuzbALScsTS4sZoS1fKciBGoh11gIfHzylvkdNe/hJl66/RGqrj5rFb08sAABNTzDTiqqNpJeBsYs/c2aiGozptX2RlnBktH+SUNpAajW724Nv2Wvhif6sFAgMBAAGjge4wgeswHQYDVR0OBBYEFJaffLvGbxe9WT9S1wob7BDWZJRrMIG7BgNVHSMEgbMwgbCAFJaffLvGbxe9WT9S1wob7BDWZJRroYGUpIGRMIGOMQswCQYDVQQGEwJVUzELMAkGA1UECBMCQ0ExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC1BheVBhbCBJbmMuMRMwEQYDVQQLFApsaXZlX2NlcnRzMREwDwYDVQQDFAhsaXZlX2FwaTEcMBoGCSqGSIb3DQEJARYNcmVAcGF5cGFsLmNvbYIBADAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBQUAA4GBAIFfOlaagFrl71+jq6OKidbWFSE+Q4FqROvdgIONth+8kSK//Y/4ihuE4Ymvzn5ceE3S/iBSQQMjyvb+s2TWbQYDwcp129OPIbD9epdr4tJOUNiSojw7BHwYRiPh58S1xGlFgHFXwrEBb3dgNbMUa+u4qectsMAXpVHnD9wIyfmHMYIBmjCCAZYCAQEwgZQwgY4xCzAJBgNVBAYTAlVTMQswCQYDVQQIEwJDQTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLUGF5UGFsIEluYy4xEzARBgNVBAsUCmxpdmVfY2VydHMxETAPBgNVBAMUCGxpdmVfYXBpMRwwGgYJKoZIhvcNAQkBFg1yZUBwYXlwYWwuY29tAgEAMAkGBSsOAwIaBQCgXTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0xMTAzMjAyMTUyMzFaMCMGCSqGSIb3DQEJBDEWBBRk81RlZ7Z6mreNRFMt8erGGHf6ljANBgkqhkiG9w0BAQEFAASBgEk6NRr0S9MvQ19RKiRAd5PDu4H0oVKu/3zYbtdorMKcydUvKKa/DhepCFHvIcdwTvP1pZua2sbnm2xu3Q5tuQ76g8lKZdjjc//ImfR4WaTKTkpcag1XvMJmPXibkz2+NUzQUqMh6zmNTlucJLDv40tADw8ZAVht3Fnt1G641S3l-----END PKCS7-----
+" />
+		  <input type="image" src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_US/i/btn/btn_donate_SM.gif" name="submit" alt="PayPal - The safer, easier way to pay online!" />
+		  <img alt=""  src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_US/i/scr/pixel.gif" width="1" height="1" />
+		</p>
+	      </form>
+	    </div>
+	    
+	    <div class="donation-method">
+	      <a href="http://flattr.com/thing/313596/Linterna-Magica">
+	      <img src="https://api.flattr.com/button/flattr-badge-large.png" alt="Flattr this" title="Flattr this" /></a>
+	    </div>
+	    </div>
+
+	  </div>
+	</div>
+      </body>
+    </html>
