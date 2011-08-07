@@ -351,6 +351,11 @@ a:hover {
     display:block;
 }
 
+/* Used in the download page, that helps track download
+statistics. Located in Savannah download area */
+.download-statistics-notice { top: 20%; position: relative ; left:
+30px; display: block; width: 500px; }
+
 .footer {
     line-height: 1.3em;
     font-size: 12px;
