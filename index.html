@@ -48,7 +48,7 @@
 	    <a href="#what-is-it">See the first section</a>
 	  </p>
 
-	  <a id="web-install-download" href="#download">Download <span>version 0.0.9-7</span></a>
+	  <a id="web-install-download" href="#download">Download <span>version 0.0.10</span></a>
 
 	  <p class="slogan">Watch <span class="video">video</span> on the web <span class="way">in a brand new way<span class="noshow">:</span></span> <span class="second-slogan-line1">&quot;You don't need a glint, </span><span class="second-slogan-line2">the magic lantern is ignited!&quot;</span></p>
 
@@ -92,6 +92,7 @@
 	      <li><a href="#testing-plugins">Test Linterna Mágica</a></li>
 	      <li><a href="#report-bugs">Report bugs</a></li>
 	      <li><a href="#mailing-lists">Mailing lists</a></li>
+	      <li><a href="#donations">Donations</a></li>
 
 	      <li><a href="#news">News</a></li>
 	    </ul>
@@ -114,7 +115,7 @@
 	      video <a title="Supported plugins"
 	      href="#plugins">plugin</a>. The program is named after
 	      an early version of a projection apparatus
-	      - <a href="http://en.wikipedia.org/wiki/Magic_lantern_(projector)">Laterna
+	      - <a href="https://secure.wikimedia.org/wikipedia/en/wiki/Magic_lantern_(projector)">Laterna
 	      Magica</a>. The name was taken by another project, so
 	      the Spanish translation is used now.</p>
 	    <h3 id="why">Why it exists?</h3>
@@ -251,7 +252,7 @@
 
 		<h3 id="not-supported" >Not supported websites</h3>
 
-		<p>Websites that use <a href="http://en.wikipedia.org/wiki/Real_Time_Messaging_Protocol"><abbr title="Real Time Messaging Protocol">RTMP</abbr></a> to transfer the video are not supported.</p>
+		<p>Websites that use <a href="https://secure.wikimedia.org/wikipedia/en/wiki/Real_Time_Messaging_Protocol"><abbr title="Real Time Messaging Protocol">RTMP</abbr></a> to transfer the video are not supported.</p>
 
 		<p>For the moment flash objects embedded in remote web
 		sites do not work. Since version 0.0.9 some remote
@@ -290,6 +291,157 @@
 		</ul>
 
 		<h4 id="download-stable">Stable releases</h4>
+		<dl>
+		  <dt>Version:</dt>
+		  <dd>0.0.10</dd>
+		  <dt>Release date:</dt>
+		  <dd>07 August 2011</dd>
+		  <dt>Description:</dt>
+		  <dd>
+		    <p>
+		      The new and improved Linterna Mágica. Now with
+		      <a
+		      href="https://secure.wikimedia.org/wikipedia/en/wiki/Phonograph">Phonograph</a>!
+		      <span class="line-break-span">
+		      (In other words, it should play audio clips as
+		      well.)
+		      </span>
+		    </p>
+		    <ul>
+ 		      <li>There are many new features and
+ 		      options. There are also some changes. You should
+ 		      read the documentation section, if you made any
+ 		      configurations to previous versions, or used the
+ 		      <a href="#download-util">&quot;Linterna Mágica
+ 		      user config&quot;</a> utility script with trunk.
+		      </li>
+		      <li>A lot of code clean up and framework
+		      changes. This improves maintainability and
+		      future support for new sites. (Tasks <a
+		      href="http://savannah.nongnu.org/task/index.php?11216">#11216</a>,
+		      <a
+		      href="http://savannah.nongnu.org/task/index.php?11193">#11193</a>,
+		      <a
+		      href="http://savannah.nongnu.org/task/index.php?11122">#11122</a>)
+		      </li>
+		      <li>
+			Added configuration option to set preferred
+			quality of the video, if there are high
+			definition links found. Read the <a
+			href="#config-quality">documentation</a>. (Task
+			<a
+			href="http://savannah.nongnu.org/task/index.php?11085">#11085</a>)
+		      </li>
+		      <li>
+			Added possibility to switch between HTML5
+			players, in sites that provide them and
+			Linterna Mágica. Works the same way as the
+			switch for Gnash/Swfdec. By default HTML5
+			players have the highest priority. (Task <a
+			href="http://savannah.nongnu.org/task/index.php?11064">#11064</a>)
+		      </li>
+		      <li>
+			Added possibility to keep configurations in
+			separate userscript file. This way your
+			settings will remain intact when newer version
+			is installed. Read the <a
+			href="#help-split-config">documentation</a>.
+			(Task <a
+			href="http://savannah.nongnu.org/task/index.php?11055">#11055</a>)
+		      </li>
+		      <li>
+			Translated strings are exported and kept in <a
+			href="#config-translations">separate
+			userscript files</a>. This reduces the file
+			size of the main userscript. Most users will
+			need only one language, if they want any
+			translation at all. (Task <a
+			href="http://savannah.nongnu.org/task/index.php?11056">#11056</a>)
+		      </li>
+		      <li>
+			Added link in the about box to the bug
+			tracker. (Task <a
+			href="http://savannah.nongnu.org/task/index.php?11061">#11060</a>)
+		      </li>
+		      <li>
+			Added link in the about box to the <a
+			href="https://identi.ca/group/linternamagica">microblog</a>
+			at <a
+			href="https://identi.ca">Identi.ca</a>. (Task
+			<a
+			href="http://savannah.nongnu.org/task/index.php?11059">#11059</a>)
+		      </li>
+		      <li>
+			Added audio streams support. Theoretically,
+			audio clips should be found and played.  (Task
+			<a
+			href="http://savannah.nongnu.org/task/index.php?11058">#11058</a>)
+		      </li>
+		      <li>
+			Selected high definition links are marked and visible to the user. (Task
+			<a
+			    href="http://savannah.nongnu.org/task/index.php?11063">#11063</a>)
+		      </li>
+		      <li>
+			Support for remote clips from Google Video.
+			(Task <a
+			href="http://savannah.nongnu.org/task/index.php?11061">#11061</a>)
+		      </li>
+		    
+		      <li>
+			Added support for yourlisten.com (audio clips).
+		      </li>
+		      <li>
+			Added support for livestream.com (Task
+			<a
+			href="http://savannah.nongnu.org/task/index.php?11211">#11211</a>)
+		      </li>
+		      <li>
+			Improved support for The Onion
+			(http://theonion.com). (Support ticket <a
+			href="https://savannah.nongnu.org/support/?107708">#107708</a>)
+		      </li>
+		      <li>
+			Added support for Khan Academy
+			(khanacademy.org).
+		      </li>
+		      <li>
+			Added indention to debug messages according to
+			debug level in the console and the web logger.
+		      </li>
+		    </ul>
+		  </dd>
+
+		  <dt>Links:</dt>
+		  <dd>
+		    <ul>
+		      <li>
+			<a  id="web-install" href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10.user.js.html">Userscript (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10.user.js.gz">Userscript (gzip compressed)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10.user.js.gz">Direct link</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10.user.js.bz2">Userscript (bzip2 compressed)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10.user.js.bz2">Direct link</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10.tar.gz">Source code and documentation (gzip compressed tar archive)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10.tar.gz">Direct link</a>
+		      </li>
+		      <li>
+			<a href="http://download-mirror.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10.tar.bz2">Source code and documentation (bzip2 compressed tar archive)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10.tar.bz2">Direct link</a>
+		      </li>
+		      <li>
+			<a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10-l10n-bg_BG.user.js.html">Userscript with Bulgarian translation (not compressed)</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10-l10n-bg_BG.user.js.gz">Userscript with Bulgarian translation (gzip compressed)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10-l10n-bg_BG.user.js.gz">Direct link</a>
+		      </li>
+		      <li>
+			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.10-l10n-bg_BG.user.js.bz2">Userscript with Bulgarian translation (bzip2 compressed)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.10-l10n-bg_BG.user.js.bz2">Direct link</a>
+		      </li>
+		    </ul>
+		  </dd>
+		</dl>
 
 		<dl>
 		  <dt>Version:</dt>
@@ -332,7 +484,7 @@
 		  <dd>
 		    <ul>
 		      <li>
-			<a  id="web-install" href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.html">Userscript (not compressed)</a>
+			<a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.html">Userscript (not compressed)</a>
 		      </li>
 		      <li>
 			<a href="http://download.savannah.nongnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.gz">Userscript (gzip compressed)</a> <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.9-7.user.js.gz">Direct link</a>
@@ -921,8 +1073,9 @@
 		    Keep your configuration in separate userscript
 		    file. This way your preferences will stay intact
 		    when new version is installed. This works with
-		    builds from trunk and versions above 0.0.10 (not
-		    released yet).
+		    builds from trunk and versions above 0.0.10. Read
+		    the <a href="#help-split-config">documentation</a>
+		    to find out how to use this script.
 		  </dd>
 		  <dt>Links:</dt>
 		  <dd>
@@ -947,13 +1100,23 @@
 	    <h2 id="help">Documentation</h2>
 	    <div class="hider">
 	      <div class="hider-content">
+		<ul>
+		  <li><a href="#build">Building the user script</a></li>
+		  <li><a href="#install">Installation</a></li>
+		  <li><a href="#config">Configuration options</a></li>
+		  <li><a href="#config-include">Stop execution on every site</a></li>
+		</ul>
 
 		<h3 id="build">Building the user script</h3>
 
 		<p>
 		  Since version 0.0.9 of Linterna Mágica the
-		  userscript have to be build. To do this you will
-		  need the following packages:
+		  userscript have to be build, if you have downloaded
+		  the source code tarball. If you do not want to build
+		  the script, visit Linterna Mágica's web site and
+		  download the compiled version of the script, which
+		  is ready for installation. To build the userscript
+		  you will need the following packets:
 		</p>
 
 		<ul>
@@ -1030,6 +1193,11 @@
 		<p>Probably these extensions are available in your GNU/Linux distribution as a package.</p>
 
 		<p>Second, install the video plugin that you prefer.</p>
+
+		<p>If you have downloaded compressed with gzip or
+		bzip2 version of the userscript, decompress it to get
+		a copy of the file ready for installation.
+		</p>
 
 		<h3>Installation from the browser</h3>
 		<p>
@@ -1131,17 +1299,41 @@
 		  <code>
  var linterna_magica_options =
  {
-    "debug": 1,
+    "debug": 0,
     "log_to": "web",
     "updates": "1w",
-    "priority": "self",
+    "priority": "html5, self, plugin",
     "autostart": "off",
     "controls": "self",
-    "cookies":  "restore",
-    "wait_dm": "off",
+    "locale": "auto",
+    "cookies": "restore",
+    "wait_xhr": "off",
+    "quality": "low",
  };
 		  </code>
 		</pre>
+
+		<p id="help-split-config">
+		  Since version 0.0.10 it is possible to keep your
+		  configuration in separate userscript file. This way
+		  your preferences will stay intact when new version
+		  is installed. The userscript with your configuration
+		  must have special structure. If you want this
+		  feature, install the file
+		  &quot;linternamagica_user_condfig.user.js&quot; from
+		  the &quot;utilities&quot; directory from the source
+		  tarball. Another option is to download it from the
+		  <a href="#download-util">Utilities</a> section. To
+		  change the configuration look for &quot;<code>var
+		  linterna_magica_user_config</code>&quot;. The format
+		  is the same as for the main userscript file. Have in
+		  mind that this file is not going to be updated and
+		  you will have to add manually new options
+		  implemented in future versions, if you don't like
+		  the default ones. If an option is missing in this
+		  file, the default one provided by the main
+		  userscript will be used.
+		</p>
 
 		<p>Available options are:</p>
 		<dl>
@@ -1197,13 +1389,19 @@
 		  </dd>
 
 		  <dt>priority</dt>
-		  <dd>This options sets if Linterna Mágica should replace found objects.
+		  <dd>How found objects should be
+		  played. Multiple values are separated by &quot;,&quot;, without
+		  the quotes.
 		    <dl>
 		      <dt>self</dt>
-		      <dd>Replace the flash object (default)</dd>
+		      <dd>Replace flash and HTML5 objects</dd>
 		      <dt>plugin</dt>
 		      <dd>Use Gnash/Swfdec. A button next to the flash object switches to Linterna Mágica.</dd>
+		      <dt>html5</dt>
+		      <dd>Use HTML5 player if the site provides one. A button next to the player switches to Linterna Mágica.</dd>
 		    </dl>
+		    <p>Default value &quot;html5, self, plugin&quot;</p>
+
 		  </dd>
 
 		  <dt>autostart</dt>
@@ -1226,6 +1424,28 @@
 		    </dl>
 		  </dd>
 
+		  <dt id="config-locale">locale</dt>
+		  <dd>Interface language
+		    <dl>
+		      <dt>auto</dt>
+		      <dd>Use the language of the browser interface if
+		      translation is available (default)
+		      </dd>
+		      <dt>&lt;lc&gt;_&lt;CC&gt;</dt>
+		      <dd>
+			Set language to lc_CC, where
+			<dl>
+			  <dt>&lt;lc&gt;</dt>
+			  <dd>Language code (lowercase)</dd>
+			  <dt>&lt;CC&gt;</dt>
+			  <dd>Country code (lowercase)</dd>
+			</dl>
+			Example: en_US, en_UK, bg_BG
+		      </dd>
+
+		    </dl>
+		  </dd>
+
 		  <dt id="config-cookies">cookies</dt>
 		  <dd>The way cookies are processed. Please
 		    <span class="pay-attention-text">read</span> <a href="#pay-attention-text">
@@ -1238,14 +1458,39 @@
 		    </dl>
 		  </dd>
 		 
-		  <dt id="config-dm-wait">wait_dm</dt>
-		  <dd>Timeout before processing Dailymotion. If you
-		  have problems increase the value. 
+		  <dt id="config-wait-xhr">wait_xhr</dt>
+		  <dd>Timeout before background processing (XHR)
+		  starts. If you have problems increase the value.
 		    <dl>
 		      <dt>off/no/disabled/false/0</dt>
 		      <dd>Don't wait (default)</dd>
 		      <dt>&lt;integer&gt;</dt>
 		      <dd>Wait &lt;integer&gt;  milliseconds. 1 s = 1000 ms.</dd>
+		    </dl>
+		  </dd>
+
+		  <dt id="config-quality">quality</dt>
+		  <dd>Preferred video quality.
+		    <dl>
+		      <dt>
+			low/medium/high
+		      </dt>
+		      <dd>
+			Auto-select a link for low/medium/high from
+			the list of links (default low)
+		      </dd>
+		      <dt>&lt;number&gt;</dt>
+		      <dd>
+		      	Start the &lt;number&gt; link from the list.
+		      	If not available, highest quality. Use
+		      	&quot;1&quot; for lowest.
+		      </dd>
+		      <dt>&lt;number&gt;%</dt>
+		      <dd>
+			Start the link that equals to &lt;number&gt;%
+			in the list. Fractions are accepted - 34.56%,
+			18,6%.
+		      </dd>
 		    </dl>
 		  </dd>
 
@@ -1282,7 +1527,31 @@
 		  too soon. It seemed that not all cookies were set by the site and
 		  cleared by Linterna Mágica before the request. Later everything worked
 		  without timeout. If you have problems with Dailymotion increase the
-		  value for the "wait_dm" option.
+		  value for the &quot;wait_xhr&quot; option.
+		  </p>
+
+		  <p>
+		    The &quot;wait_xhr&quot; option is effective for
+		    every site that is supported with background
+		    requests.
+		  </p>
+
+		  <h3 id="config-translations">Localisation</h3>
+		  <p>
+		    Since version 0.0.10 translations are split from
+		    the main userscript. Every localisation is a
+		    separate userscript in the &quot;locale&quot;
+		    directory that has special structure. If there is
+		    translation for your language and you want to use
+		    it, you will have to install the userscript for
+		    it. By default Linterna Mágica tries to use the
+		    language of the browser interface if
+		    available. You could also set a custom locale by
+		    the <a
+		    href="#config-locale">&quot;locale&quot;</a>
+		    config option. In the &quot;Downloads&quot;
+		    section for every version since 0.0.10, there are
+		    download links for userscripts with translations.
 		  </p>
 
 		<h3 id="config-include">Stop execution on every site</h3>
@@ -1356,19 +1625,78 @@
 	     </div>
 	    </div>
 
+	    <h2 id="donations">Donations</h2>
+	    <div class="hider">
+	      <div class="hider-content">
+		<p>Linterna Mágica is free software and can be
+		downloaded, shared and modified freely. It respects
+		your software freedom by allowing you to watch videos
+		on the web entirely with free software. If you like
+		it, find it useful and have the desire to spent some
+		money, then please, consider making a donation. If you
+		are interested, use the buttons at the bottom of the
+		page.
+		</p>
+		<p>
+		  The project currently accepts donations with Flattr
+		  and PayPal. If you have any other suggestions or
+		  preferred ways to make donations, you could write to
+		  <a href="mailto:Ivaylo Valkov
+		  &lt;ivaylo@e-valkov.org&gt;?subject=About Linterna
+		  Mágica donations">&lt;ivaylo@e-valkov.org&gt;</a> or
+		  the <a href="#mailing-lists">mailing list</a>.
+		</p>
+		<p>
+		  People have donated in the past on Flattr, but
+		  moving the web site to Savannah/nongnu.org and one
+		  mistake, required the project registration to be
+		  changed, so the Flattr counter is now reset to zero
+		  (2011-08-09).
+		</p>
+		<p>
+		  If you already made a donation, thank you!
+		</p>
+	      </div>
+	    </div>
 
 	    <h2 id="news">News</h2>
 	    <div class="hider">
 	      <div class="hider-content">
 
+		<h4>07 August 2011</h4>
+		<ul>
+		  <li>
+		    Linterna Mágica 0.0.10 was released. Release info
+		    available in the &quot;Downloads&quot; section.
+		  </li>
+		  <li>
+		    If you used the <a
+		    href="#download-util">&quot;Linterna Mágica user
+		    config&quot;</a> script with version from trunk or
+		    daily svn build, you will have to download it's
+		    new version or update it manually. The file got
+		    minor changes to support all configuration options
+		    in version 0.0.10. This is its first official
+		    stable release. I do not intend to update it in
+		    the future. Read the <a
+		    href="#help-split-config">documentation</a> about
+		    this feature.
+		  </li>
+		  <li>
+		    The 0.0.9 version is now deprecated. No more
+		    bug-fix releases will be available. The new stable
+		    version is 0.0.10.
+		  </li>
+		</ul>
+
 		<h4>15 June 2011</h4>
 		<ul>
 		  <li>
 		    Linterna Mágica 0.0.9-7 is out. Release info
-		    available in the "Downloads" section.
+		    available in the &quot;Downloads&quot; section.
 		  </li>
 		  <li>
-		    Linterna Magica has finaly switched entirely to
+		    Linterna Magica has finally switched entirely to
 		    Savannah. The website is transferred there. A
 		    work-around for download statistics for JavaScript
 		    files (userscripts) had been found, so the switch
@@ -1376,9 +1704,9 @@
 		  </li>
 		  <li>
 		    Savannah mirror servers update the files from the
-		    "Downloads" section on 24 hours. If you have
-		    problems downloading the files, please use the
-		    "Direct link" button.
+		    &quot;Downloads&quot; section on 24 hours. If you
+		    have problems downloading the files, please use
+		    the "Direct link" button.
 		  </li>
 		</ul>
 
@@ -1401,7 +1729,7 @@
 		<ul>
 		  <li>
 		    Linterna Mágica 0.0.9-6 is out. Release info
-		    available in the "Downloads" section.
+		    available in the &quot;Downloads&quot; section.
 		  </li>
 		</ul>
 
@@ -1492,7 +1820,7 @@
 	  </div>
 	</div>
 
-      <!-- 	<h2 id="identica-flow">Latest noticses from Identi.ca</h2> -->
+      <!-- 	<h2 id="identica-flow">Latest notices from Identi.ca</h2> -->
       <!-- 	<div class="hider"> -->
       <!-- 	  <div id="identica-content" class="hider-content"> -->
       <!-- 	  </div> -->
