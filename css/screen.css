@@ -311,11 +311,12 @@ a:hover {
 .identica-bg {
     text-indent: -65px;
     left: 505px;
+    padding-left: 5px;   
 }
 
 #donate {
-    width: 200px;
-    left: 50%;
+    width: 310px;
+    left: 47%;
     margin-left: -100px;
     margin-top: 20px;
     margin-bottom: 20px;
@@ -325,13 +326,34 @@ a:hover {
 
 .donation-method {
     display: block;
-    float: right;
+    float: left;
     position: relative;
     width: 100px;
 }
 
 .donate-paypal {
     top: -3px;
+}
+
+.think-penguin-web-button  {
+    position:relative;
+}
+
+#thanks-think-penguin  {
+    width: 500px;
+    text-align: justify;
+    text-indent: 0;
+}
+
+.thanks-think-penguin p img {
+    position: relative;
+    top: 5px;
+}
+
+.thanks-think-penguin p {
+    display: block;
+    float: left;
+    margin-right: 25px;
 }
 
 #pronounce {
@@ -364,3 +386,9 @@ statistics. Located in Savannah download area */
     margin: 0.2em 0;
 }
 
+#xhtml {
+    position:relative;
+    float: right;
+    top: 60px;
+    width: 100px;
+}
