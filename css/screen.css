@@ -386,9 +386,15 @@ statistics. Located in Savannah download area */
     margin: 0.2em 0;
 }
 
-#xhtml {
+#xhtml,
+#notracking {
     position:relative;
     float: right;
     top: 60px;
-    width: 100px;
+    width: 80px;
 }
+
+#notracking {
+    right: -20px;
+}
+

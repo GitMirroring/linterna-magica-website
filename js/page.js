@@ -28,6 +28,46 @@ var winScroll;
 var clicked;
 var focusId;
 window.addEvent('domready', function () {
+
+    // Piwik tracking
+    // Destroy the static tracker
+    try {
+	$('piwik-image-tracker').destroy();
+    } catch (err) {}
+
+    var pkBaseURL = (("https:" == document.location.protocol) ?
+		     "https://piwik.e-valkov.org/piwik/" :
+		     "http://piwik.e-valkov.org/piwik/");
+    var piwik_site_id = 3;
+
+    var script = document.createElement("script");
+    script.setAttribute('src', pkBaseURL+"piwik.js");
+    script.setAttribute('defer', 'defer');
+    script.setAttribute('async', 'async');
+ 
+    $(script).inject($$('head')[0], "bottom");
+
+    window.piwikTracker = null;
+    window.piwik_timer = 0;
+    var piwik_ticker = function() {
+ 	try {
+	    window.piwik_timer++;
+	    window.piwikTracker = Piwik.getTracker(pkBaseURL + "piwik.php", piwik_site_id);
+	    var piwikTracker = window.piwikTracker;
+	    piwikTracker.trackPageView();
+	    piwikTracker.enableLinkTracking();
+	    clearInterval(window.piwik_ticker_id);
+	} catch(err) {}
+	
+	if (window.piwik_timer > 10) {
+	    clearInterval(window.piwik_ticker_id);
+	}
+    }
+    
+    window.piwik_ticker_id = piwik_ticker.periodical(1000);
+    
+    // End of Piwik tracking
+
 	//new Fx.SmoothScroll(window);
 	acc = new Fx.Accordion($$('h2'), $$('.hider'),{
 		display: -1,
