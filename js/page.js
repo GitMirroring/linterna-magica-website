@@ -54,6 +54,7 @@ window.addEvent('domready', function () {
 	    window.piwik_timer++;
 	    window.piwikTracker = Piwik.getTracker(pkBaseURL + "piwik.php", piwik_site_id);
 	    var piwikTracker = window.piwikTracker;
+	    piwikTracker.addDownloadExtensions("user.js.html|user.js|sig");
 	    piwikTracker.trackPageView();
 	    piwikTracker.enableLinkTracking();
 	    clearInterval(window.piwik_ticker_id);
