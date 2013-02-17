@@ -1,5 +1,5 @@
 <IfModule mod_rewrite.c>
 RewriteEngine on
 RewriteBase /
-RewriteRule ^/nosurvey.html http://linterna-magica.nongnu.org
+RewriteRule ^nosurvey.html http://linterna-magica.nongnu.org
 </IfModule>
