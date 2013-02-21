@@ -2,4 +2,5 @@
 RewriteEngine on
 RewriteBase /
 RewriteRule ^nosurvey.html http://linterna-magica.nongnu.org
+RewriteRule ^nosurvey.bg.html http://linterna-magica.nongnu.org/index.bg.html
 </IfModule>
