@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
-      <loc>http://download-mirror.savannah.gnu.org/releases/linterna-magica/linternamagica-v0.0.13-2.user.js.html/</loc>
-      <lastmod>2013-04-01</lastmod>
-      <changefreq>never</changefreq>
-      <priority>0.5</priority>
-   </url>
-
-   <url>
       <loc>http://linterna-magica.nongnu.org/index.html/</loc>
       <lastmod>2013-04-01</lastmod>
       <changefreq>monthly</changefreq>
@@ -25,20 +18,6 @@
      <loc>http://linterna-magica.nongnu.org/plugins-test-page.html</loc>
      <lastmod>2012-10-07</lastmod>
      <changefreq>yearly</changefreq>
-     <priority>0.5</priority>
-   </url>
-
-   <url>
-     <loc>http://download-mirror.savannah.gnu.org/releases/linterna-magica/latest_docs/linterna_magica.html</loc>
-     <lastmod>2013-01-06</lastmod>
-     <changefreq>monthly</changefreq>
-     <priority>0.5</priority>
-   </url>
-
-   <url>
-     <loc>http://download-mirror.savannah.gnu.org/releases/linterna-magica/latest_docs/linterna_magica.bg.html</loc>
-     <lastmod>2013-01-06</lastmod>
-     <changefreq>monthly</changefreq>
      <priority>0.5</priority>
    </url>
 </urlset> 
