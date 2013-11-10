@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html
+	  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="bg" lang="bg">
+  <head>
+    <title>Linterna M&aacute;gica стари обявления</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
+
+    <meta name="author" content="Ivaylo Valkov - ivaylo@e-valkov.org" />
+    <meta name="designer" content="Anton Katsarov - anton@katsarov.org" />
+
+    <meta name="robots" content="index,follow" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="Video player" />
+    <meta name="coverage" content="Worldwide" />
+    <meta name="MSSmartTagsPreventParsing" content="true" />
+
+    <meta name="description" content="Linterna M&aacute;gica, потребителски скрипт, който е заместител на Adobe флаш за видео клипове в Интернет. Флаш обектите се заменят с елемента object, който се обработва от приставка за видео в браузъра." />
+
+
+    <meta name="keywords" content="linternamagica, Linterna Magica, Greasemonkey, userscript, userscripts, flash replacement, video player, flash movies, without flash, watch clips, watch video, video plugin, free software and open source, GPL, Firefox, Epiphany, Midori, GNU IceCat, Iceweasel, Gnash, Lightspark, TotemVegas, Totem, gecko-mediaplayer, vlc, videolan, Xine, замяна на флаш, премахване на флаш, изпълнение на видео, гледане на видео, видео клипове, без флаш, без flash, приставка за видео, видео приставка, свободен софтуер и софтуер с отворен код, потребителски скрипт" />
+
+
+    <link rel="stylesheet" href="css/screen.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="css/slimbox.css" type="text/css" media="screen" />
+
+    <link rel="icon" type="image/png" href="css/favicon.png" />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="css/favicon.ico" />
+
+    <script type="text/javascript" src="js/mootools.js"></script>
+    <script type="text/javascript" src="js/mootools-more.js"></script>
+    <script type="text/javascript" src="js/viewer.js"></script>
+    <script type="text/javascript" src="js/slimbox.js"></script>
+    <script type="text/javascript" src="js/plugins-page.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="content">
+	<div class="header">
+	  <h1>Linterna M&aacute;gica</h1>
+
+
+	  <a id="web-install-download" href="index.bg.html#download">Изтегляне <span>на Linterna M&aacute;gica</span></a>
+
+	  <p class="slogan">Гледайте уеб <span class="video">видео</span> клипове <span class="way">по напълно нов начин<span class="noshow">:</span></span> <span class="second-slogan-line1">„Не се нуждаете от проблясъци, </span><span class="second-slogan-line2">вълшебният фенер е разпален!“</span></p>
+
+	  <div id="translations">
+	    Други преводи на тази страница: <a title="English" href="index.html">English</a>
+	  </div>
+
+	</div>
+
+	<h2 id="news">Новини</h2>
+	<div class="hider">
+	  <div class="hider-content">
+
+
+	    <h4>06 January 2013</h4>
+	    <ul>
+	      <li>
+		До 15-ти февруари 2013 се провежда анкета за Linterna
+		M&aacute;gica. Ако кодът на анкетата не се е заредил
+		автоматично, пак можете да вземете участие. За да
+		участвате в анкетата, или за
+		да <a href="http://e-valkov.org/linterna-magica-survey/results">видите
+		резултатите</a>, моля
+		посетете <a href="http://e-valkov.org/linterna-magica-survey/">страницата
+		на анкетата за Linterna M&aacute;gica</a> на e-valkov.org.
+	      </li>
+	      <li>
+		Новата стабилна версия 0.0.13 е готова за изтегляне.
+	      </li>
+	    </ul>
+
+	    <h4>22 декември 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-6 за отстраняване на грешки в
+		YouTube.
+	      </li>
+	    </ul>
+
+	    <h4>09 декември 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-5 за отстраняване на грешки в
+		YouTube.
+	      </li>
+	    </ul>
+
+
+
+	    <h4>09 декември 2012</h4>
+	    <ul>
+	      <li>
+		От началото на декември страницата зарежда свободен
+		софтуер на JavaScript от пакета за уеб
+		анализ <a href="http://piwik.org">Piwik</a>.  Има
+		възможност да спрете тази функционалност чрез долния
+		десен ъгъл на страницата. Според моето тълкуване и
+		разбиране на документацията на Piwik, това е частично
+		спиране – не се пазят бисквитки за разпознаването ви.
+	      </li>
+	      <li>
+		Излезе версия 0.0.12-5 за отстраняване на грешки –
+		проправка за новия интерфей на YouTube.
+	      </li>
+	    </ul>
+
+	    <h4>07 December 2012</h4>
+	    <ul>
+	      <li>
+		От YouTube промениха изгледа на страницата
+		си. Версията на Linterna M&aacute;gica в разработка
+		(trunk) не зарежда. От разгледаните съобщения за
+		отстраняване на грешки, мога да заключа, че връзките
+		се извличат, но не и размерите на обектите. Това е
+		причината да не се създават обектите за подмяна на
+		видеото. Очаквайте скоро версия за отстраняване на
+		грешки.
+	      </li>
+	    </ul>
+
+
+	    <h4>11 ноември 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-4 за отстраняване на грешки.
+	      </li>
+	    </ul>
+
+	    <h4>06 октомври 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-3 за отстраняване на грешки.
+	      </li>
+	    </ul>
+
+	    <h4>19 септември 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-2 за отстраняване на грешки.
+	      </li>
+	    </ul>
+
+	    <h4>04 август 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.12-1 за отстраняване на грешки.
+	      </li>
+	    </ul>
+
+	    <h4>18 юли 2012</h4>
+	    <ul>
+	      <li>
+		На края на страницата вече има уеб бутон на
+		ThinkPenguin в знак на благодарност за направеното
+		дарение.
+	      </li>
+	    </ul>
+
+
+	    <h4>10 юни 2012</h4>
+	    <ul>
+	      <li>
+		Излезе стабилна версия 0.0.12.
+	      </li>
+	    </ul>
+
+	    <h4>12 април 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия за отстраняване на грешки 0.0.11-2.
+	      </li>
+	    </ul>
+	    <h4>6 март 2012</h4>
+	    <ul>
+	      <li>
+		Излезе версия за отстраняване на грешки 0.0.11-1.
+	      </li>
+	    </ul>
+
+	    <h4>6 февруари 2012</h4>
+	    <ul>
+	      <li>
+		На 18-ти януари страницата на проекта щеше да бъде
+		част от бойкота срещи SOPA, но се провалихме. Дизайнът
+		на страницата беше готово късно и сървърите на
+		Savannah вече бяха се включили в инициативата. Това не
+		позволи на автоматичното обновяване на страниците на
+		проектите да сработи. Тези връзки сочат към бележките
+		в Identi.ca и снимка с дизайна на страницата:
+		: <a href="https://identi.ca/notice/88842508">връзка
+		  1</a>, <a href="https://identi.ca/conversation/88686502#notice-88844770">връзка
+		  2</a>
+		and <a href="http://linterna-magica.nongnu.org/images/SOPA_blackout_fail.png">връзка
+		  3</a>.
+	      </li>
+	    </ul>
+
+	    <h4>5 февруари 2012</h4>
+	    <ul>
+	      <li>
+		Налична е новата стабилна версия 0.0.11.
+	      </li>
+	      <li>
+		Благодарение на преминаването към Texinfo,
+		ръководството на последната стабилна версия ще бъде
+		достъпно в различни файлови формати в раздела
+		„<a href="#help">Документация</a>“.
+
+	      </li>
+	      <li>
+		Документацията в HTML формат вече се намира
+		  на <a href="http://download-mirror.savannah.gnu.org/releases/linterna-magica/latest_docs/linterna_magica.bg.html">отделна
+		  страница</a>.
+	      </li>  
+	    </ul>
+
+
+	    <h4>26 ноември 2011</h4>
+	    <ul>
+	      <li>
+		Налична е нова версия за отстраняване на грешки – 0.0.10-2.
+	      </li>
+	    </ul>
+
+	    <h4>07 септември 2011</h4>
+	    <ul>
+	      <li>
+		Публикувана е Linterna M&aacute;gica 0.0.10-1. Информация
+		за версията има в раздела „Изтегляния“.
+	      </li>
+	    </ul>
+
+	    <h4>07 август 2011</h4>
+	    <ul>
+	      <li>
+		Публикувана е Linterna M&aacute;gica 0.0.10. Информация
+		за версията има в раздела „Изтегляния“.
+	      </li>
+	      <li>
+		Ако сте използвали скрипта „<a
+					       href="#download-util">Лични настройки за Linterna
+		  M&aacute;gica</a>“ с версия от trunk или с автоматично
+		компилирана от раздела с нестабилни версии, ще
+		трябва да изтеглите новата му версия или да го
+		обновите ръчно. Файлът има малки промени, за да
+		поддържа всички настройки от версия 0.0.10. Това е
+		първата му официална и стабилна версия. Не
+		възнамерявам да го обновявам в бъдеще. Прочетете
+		документацията относно този скрипт.
+		feature.
+	      </li>
+	      <li>
+		Версия 0.0.9 е изоставена. Няма да бъдат издавани
+		нови версии за отстраняване на грешки. Новата
+		стабилна версия е 0.0.10.
+	      </li>
+	    </ul>
+
+	    <h4>15 юни 2011</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.9-7 на Linterna M&aacute;gica. Пълна
+		информация за версията има в раздела „Изтегляния“.
+	      </li>
+	      <li>
+		Най-после Linterna M&aacute;gica се премести изцяло на
+		сървърите на Savannah. Уеб страницата е преместена
+		там. Беше намерено решение за отчитане на
+		статистики за изтеглянията на JavaScript файлове
+		(потребителски скриптове), така че преместването е
+		възможно.
+	      </li>
+	      <li>
+		Огледалните сървъри на Savannah обновяват
+		файловете от раздела „Изтегляния“ до 24 часа. Ако
+		имате проблем с изтеглянето, използвайте бутона
+		„Директна връзка“.
+	      </li>
+	    </ul>
+	    <h4 id="rel-0096-note">09 June 2011</h4>
+            <ul>
+              <li>Открити са <a
+				href="https://savannah.nongnu.org/bugs/?33505">няколко</a>
+                <a
+                   href="https://savannah.nongnu.org/bugs/?33504">грешки</a>
+                във версия 0.0.9-6. Ако сте открили други и ги
+                докладвате, ще бъдат отстранени във версия 0.0.9-7.
+              </li>
+              <li>
+                Версиите за отстраняване на грешки се публикуват
+                във Вторник (часова зона EET/EEST).
+              </li>
+            </ul>
+
+
+	    <h4>24 май 2011</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.9-6 на Linterna M&aacute;gica. Пълна
+		информация за версията има в раздела „Изтегляния“.
+	      </li>
+	    </ul>
+
+
+	    <h4>10 май 2011</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.9-5 на Linterna
+		M&aacute;gica. Поправени връзки за високо качество в
+		Dailymotion. Достъпни уеб бутони в
+		YouTube. Възможност за цял екран с Totem и MPEG4
+		клипове.
+	      </li>
+	      <li>
+		Преди около седмица бяха добавени нови възможности
+		за изтегляне. Можете да изтегляте автоматично
+		компилирани версии от хранилището. Прегледайте
+		раздела „<a href="#download">Изтегляния</a>“.
+	      </li>
+	    </ul>
+
+	    <h4>26 април 2011</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.9-4 на Linterna
+		M&aacute;gica. Поправени уеб бутони в GNU IceCat 4 и
+		други версии на Firefox.
+	      </li>
+	    </ul>
+
+	    <h4>26 март 2011</h4>
+	    <ul>
+	      <li>
+		Излезе версия 0.0.9-3 на Linterna M&aacute;gica.
+	      </li>
+	    </ul>
+	    <h4>15 март 2011</h4>
+	    <ul>
+	      <li>
+		Проектът вече се намира на сървърите на
+		Savannah. Вижте <a href="https://savannah.nongnu.org/projects/linterna-magica">страницата на
+		  проекта</a> на <a
+				    href="https://savannah.nongnu.org">Savannah</a>. Там
+		има пощенски списък на потребителите, система за
+		докладване на грешки и svn хранилище за изходния
+		код. Уеб страницата, все още не е преместена там и
+		не сигурно дали изобщо ще бъде.
+	      </li>
+	      <li>
+		Излезе версия 0.0.9-2 на Linterna M&aacute;gica.
+	      </li>
+            </ul>
+	    <h4>04 март 2011</h4>
+            <ul>
+	      <li>
+		Настъпиха промени в YouTube точно след като
+		беше публикувана версия 0.0.9. Публикуване е
+		версия 0.0.9-1 с поправена поддръжка на
+		YouTube.
+	      </li>
+            </ul>
+
+	    <h4>01 март 2011</h4>
+	    <ul>
+ 	      <li>След близо месец разработка и отстраняване на
+		грешки, излезе версия 0.0.9 на Linterna
+		M&aacute;gica. Много нови благинки. Приятно гледане!</li>
+	    </ul>
+	    <h4>13 февруари 2011</h4>
+	    <ul>
+	      <li>Новата версия ще излезе скоро.</li>
+	    </ul>
+	    <h4>18 декември 2010</h4>
+	    <ul>
+      	      <li>Излезе версия 0.0.8-2 на Linterna M&aacute;gica. YouTube отново работи.</li>
+	      <li>Има <a href="#config-cookies">нова
+		  настройка</a>. <span class="pay-attention-text">Прочетете</span>
+		документацията.</li>
+	    </ul>
+	    <h4>10 декември 2010</h4>
+	    <ul>
+      	      <li>Linterna M&aacute;gica вече не работи в Youtube. Очаквайте скоро поправена версия.</li>
+	      <li>Вече имаме група в <a href="http://identi.ca/group/linternamagica">identi.ca</a></li>
+	    </ul>
+	    <h4>24 септември 2010</h4>
+	    <ul>
+	      <li>Добавена
+		е <a href="plugins-test-page.html">страница за
+		  тестване</a> в
+		раздела <a href="#plugins-tests">поддръжка</a>.</li>
+	      <li>Добавени са напътствия за GNU IceCat в
+		раздела <a href="#help">документация</a>.</li>
+	    </ul>
+
+	  </div>
+	</div>
+
+
+	<div id="gallery" class="noshow">
+	  <a href="images/youtube.png"><img  title="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" alt="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" src="img/youtube.png" /></a>
+	</div>
+	  <div class="noshow">
+	    <div id="gallery-static">
+	      <a rel="lightbox-linterna-magica" href="images/youtube.png"><img  title="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" alt="Снимка на екрана от youtube.com: Ебен Моглен – Свободата в облака" src="img/youtube.png" /></a>
+	      <a rel="lightbox-linterna-magica" href="images/googlevideo.png"><img title="Снимка на екрана от video.google.com: Ричард Столман - Движението за свободен софтуер и операционната система GNU/Linux" alt="Снимка на екрана от video.google.com: Ричард Столман - Движението за свободен софтуер и операционната система GNU/Linux" src="img/googlevideo.png" /></a>
+	      <a rel="lightbox-linterna-magica" href="images/vimeo.png"><img title="Снимка на екрана от vimeo.com: Стивън Фрай за свободния софтуер" alt="Снимка на екрана от vimeo.com: Стивън Фрай за свободния софтуер" src="img/vimeo.png" /></a>
+	      <a rel="lightbox-linterna-magica" href="images/bliptv.png"><img title="Снимка на екрана от blip.tv: Уве Херман – Coreboot hacking. Запояване на PLCC гнездо наВашата дънна платка" alt="Снимка на екрана от blip.tv: Уве Херман – Coreboot hacking – Запояване на PLCC гнездо на  Вашата дънна платка" src="img/bliptv.png" /></a>
+	      <a rel="lightbox-linterna-magica" href="images/dailymotion.png"><img title="Снимка на екрана от dailymotion.com: Big Buck Bunny" alt="Снимка на екрана от dailymotion.com: Big Buck Bunny" src="img/dailymotion.png" /></a>
+	      <a rel="lightbox-linterna-magica" href="images/vbox7.png"><img title="Снимка на екрана от vbox7.com: Elephants Dream" alt="Снимка на екрана от vbox7.com: Elephants Dream" src="img/vbox7.png" /></a>
+	    </div>
+	  </div>
+      </div>
+
+      <div class="footer">
+	<p class="identica identica-bg">
+	  <a href="http://identi.ca/valkov">Последвайте ни в Identi.ca</a>
+	</p>
+	<address>Автор: <a href="http://www.e-valkov.org/">Ивайло Вълков</a>
+	  <a href="mailto:Ивайло Вълков &lt;ivaylo@e-valkov.org&gt;?subject=Относно Linterna M&aacute;gica">&lt;ivaylo@e-valkov.org&gt;</a>
+	</address>
+	<address>
+	  Дизайн: <a href="http://www.katsarov.org">Антон Кацаров</a>
+	  <a href="mailto:Антон Кацаров &lt;anton@katsarov.org&gt;?subject=Относно Linterna M&aacute;gica">&lt;anton@katsarov.org&gt;</a>
+	</address>
+	<p id="xhtml">
+	  <a href="http://validator.w3.org/check?uri=referer" title="Valid xHTML 1.0 Strict"> <span>XHTML</span> </a>
+	</p>
+
+	<p id="notracking">
+	  <img id="piwik-static-tracker" width="1" height="1"
+	       src="http://piwik.e-valkov.org/piwik/piwik.php?idsite=3" 
+	       style="border: 0; display: none;" alt="Piwik static tracker" />
+	  <a href="http://piwik.e-valkov.org/piwik/index.php?module=CoreAdminHome&amp;action=optOut&amp;language=bg">Без следене</a>
+	</p>
+
+	<div id="donate">
+	  
+	  <div class="donation-method">
+	    <a href="http://flattr.com/thing/313596/Linterna-Magica">
+	      <img src="https://api.flattr.com/button/flattr-badge-large.png" alt="Flattr this" title="Flattr this" /></a>
+	  </div>
+
+	  <div class="donation-method donate-paypal">
+	    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" >
+	      <p>
+		<input type="hidden" name="cmd" value="_s-xclick" />
+		<input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
+							     " />
+		<input type="image" src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_US/i/btn/btn_donate_SM.gif" name="submit" alt="PayPal - The safer, easier way to pay online!" />
+		<img alt=""  src="https://www.paypalobjects.com/WEBSCR-640-20110306-1/en_US/i/scr/pixel.gif" width="1" height="1" />
+	      </p>
+	    </form>
+	  </div>
+
+	  <div class="donation-method think-penguin-web-button">
+	    <a href="#thanks-think-penguin">
+	      <img src="css/think-penguin.png" alt="От ThinkPenguin са правили дарения на Linterna M&aacute;gica. Благодарим!"
+		   title="От ThinkPenguin са правили дарения на Linterna M&aacute;gica. Благодарим!"  /></a>
+	  </div>
+
+	</div> <!-- donate -->
+
+      </div>
+    </div>
+  </body>
+</html>
