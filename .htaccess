@@ -3,4 +3,20 @@ RewriteEngine on
 RewriteBase /
 RewriteRule ^nosurvey.html http://linterna-magica.nongnu.org
 RewriteRule ^nosurvey.bg.html http://linterna-magica.nongnu.org/index.bg.html
+RewriteCond %{REQUEST_URI} !^.*\.shtml
+RewriteRule ^downloads/linternamagica-v([0-9]+\.[0-9]+)(\..*)$ downloads/download-page.shtml [L,E=LM_VERSION:$1,E=LM_DOWNLOAD:$1$2]
+RewriteRule ^downloads/linternamagica-v([0-9]+\.[0-9]+-[^\.]+)(\..*)$ downloads/download-page.shtml [L,E=LM_VERSION:$1,E=LM_DOWNLOAD:$1$2]
+RewriteRule ^downloads/linternamagica-v(Git-[a-zA-Z]+)((\.|-).*)$ downloads/download-page-git.shtml [L,E=LM_VERSION:$1,E=LM_DOWNLOAD:$1$2]
+RewriteRule ^downloads/sv/(.*) http://download-mirror.savannah.gnu.org/releases/linterna-magica/$1 [R=302,L]
+RewriteRule ^downloads/sv-mirror/(.*) http://download.savannah.gnu.org/releases/linterna-magica/$1 [R=302,L]
+</IfModule>
+
+<IfModule mod_include.c>
+Options +Includes -Indexes
+
+AddOutputFilter INCLUDES .shtml
+AddType text/html .shtml
+
+AddCharset UTF-8 .shtml
+AddDefaultCharset UTF-8
 </IfModule>

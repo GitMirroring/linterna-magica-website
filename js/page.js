@@ -2,7 +2,7 @@
 //  JavaScript code in this page.
 //
 //  Copyright (C) 2010  Anton Katsarov <anton@katsarov.org>
-//  Copyright (C) 2010, 2011  Ivaylo Valkov <ivaylo@e-valkov.org>
+//  Copyright (C) 2010, 2011, 2014 Ivaylo Valkov <ivaylo@e-valkov.org>
 //
 //  The JavaScript code in this page is free software: you can
 //  redistribute it and/or modify it under the terms of the GNU
@@ -21,7 +21,7 @@
 //  @licend  The above is the entire license notice
 //  for the JavaScript code in this page.
 //
-// @source http://e-valkov.org/linterna-magica/js/page.js
+// @source http://linternamagica.org/js/page.js
 
 var acc;
 var winScroll;
@@ -54,7 +54,10 @@ window.addEvent('domready', function () {
 	    window.piwik_timer++;
 	    window.piwikTracker = Piwik.getTracker(pkBaseURL + "piwik.php", piwik_site_id);
 	    var piwikTracker = window.piwikTracker;
-	    piwikTracker.addDownloadExtensions("user.js.html|user.js|sig");
+	    var extensions = "user.js.html|user.js|user.js.gz|"+
+		"user.js.bz2|user.js.xz|sig|gz|xz|bz2|tar.gz|"+
+		"tar.xz|tar.bz2";
+	    piwikTracker.addDownloadExtensions(extensions);
 	    piwikTracker.trackPageView();
 	    piwikTracker.enableLinkTracking();
 	    clearInterval(window.piwik_ticker_id);
