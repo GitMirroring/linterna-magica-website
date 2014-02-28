@@ -182,6 +182,8 @@ a:hover {
     padding-right: 30px;
     font-size: 12px;
 }
+
+.header #preorder-shirts,
 .header #web-install-download {
     width: 192px;
     padding-left: 40px;
@@ -198,6 +200,50 @@ a:hover {
     left: 560px;
     top: 60px;
 }
+
+.header #preorder-shirts {
+    top: 100px;
+    text-indent: 10px;
+    font-size: 14px;
+    line-height: 10px;
+    padding: 5px;
+    width: 60px;
+    height: 40px;
+    background: #4bb232;
+    border-bottom: 3px solid #3a8a27;
+    -webkit-border-radius: 8px !important;
+    -moz-border-radius: 8px !important;
+    border-radius: 8px !important;
+    color: white;
+    font-weight: bold;
+    left: 700px;
+    text-align: center;
+}
+
+.header #preorder-shirts:hover {
+    background: #3e9229;
+}
+
+#days-count {
+    top: 15px;
+    position: absolute;
+    left: 6px;
+    font-size: 28px;
+}
+
+#days-left {
+    position: absolute;
+    top: 35px;
+    font-size: 12px;
+    left: 0px;
+}
+
+.preorder-shirts-bg #days-left {
+    font-size: 10px;
+    left: -5px;
+}
+
+
 .header #web-install-download span {
     font-size: 14px;
     position: absolute;
@@ -206,6 +252,8 @@ a:hover {
     top: 20px;
     left: 40px;
 }
+
+
 .header .slogan {
     position: absolute;
     z-index: 100;
@@ -222,6 +270,18 @@ a:hover {
     width: 760px;
     line-height: 0.9em;
 }
+
+.slogan-shirts {
+    height: 45px !important;
+    top: 262px !important;
+}
+
+.slogan-shirts-text {
+    top:15px;
+    position: relative;
+    font-size: 22px;
+}
+
 .header .slogan .video {
     font-size: 42px;
     text-transform: lowercase;

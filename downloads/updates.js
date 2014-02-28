@@ -1,4 +1,4 @@
 linterna_magica_latest_version({
-    date: "1392920463",
-    version: "1.20",
+    date: "1393547883",
+    version: "1.21",
 });
