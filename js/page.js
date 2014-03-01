@@ -75,7 +75,7 @@ window.addEvent('domready', function () {
     // Shirts
     var date = new Date();
     var end_date = new Date("March 20, 2014 00:00:00");
-    var diff = Math.round(Math.abs(date.getTime() - end_date.getTime())/ (1000* 60 * 60 * 24));
+    var diff = Math.ceil(Math.abs(date.getTime() - end_date.getTime())/ (1000* 60 * 60 * 24));
     var days = $('days-count').set('text', diff);
 
     // End of shirts
