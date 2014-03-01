@@ -17,6 +17,12 @@ Options +Includes -Indexes
 AddOutputFilter INCLUDES .shtml
 AddType text/html .shtml
 
+AddOutputFilter INCLUDES .html
+AddType text/html .html
+
 AddCharset UTF-8 .shtml
+AddDefaultCharset UTF-8
+
+AddCharset UTF-8 .html
 AddDefaultCharset UTF-8
 </IfModule>

@@ -73,10 +73,10 @@ window.addEvent('domready', function () {
     // End of Piwik tracking
 
     // Shirts
-    var date = new Date();
-    var end_date = new Date("March 20, 2014 00:00:00");
-    var diff = Math.ceil(Math.abs(date.getTime() - end_date.getTime())/ (1000* 60 * 60 * 24));
-    var days = $('days-count').set('text', diff);
+    // var date = new Date();
+    // var end_date = new Date("March 20, 2014 00:00:00");
+    // var diff = Math.ceil(Math.abs(date.getTime() - end_date.getTime())/ (1000* 60 * 60 * 24));
+    // var days = $('days-count').set('text', diff);
 
     // End of shirts
 
