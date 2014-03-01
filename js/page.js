@@ -117,12 +117,12 @@ window.addEvent('domready', function () {
     // We stop the default processing of the click, and fire a click event on the 
     // <a> element form the static-gallery with the same index (same image).
     // These elements are processed by Slimbox, so we have a viewer ;)
-    $$('#gallery a').each(function(el, index) {
-	el.addEvent('click', function(e){
-	    new Event(e).stop();
-	    $$('#gallery-static a')[index].fireEvent('click');
-	});
-    });
+    // $$('#gallery a').each(function(el, index) {
+    // 	el.addEvent('click', function(e){
+    // 	    new Event(e).stop();
+    // 	    $$('#gallery-static a')[index].fireEvent('click');
+    // 	});
+    // });
 
 	$$('a[href^=#]').each(function (el) {
 		el.addEvent('click', function (e) {
