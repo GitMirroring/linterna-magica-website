@@ -526,3 +526,13 @@ will break legacy download pages on Savannah. */
     width: 100px;
     position: relative;
 }
+
+#gallery-shirts {
+    margin-top: 25px;
+}
+
+#gallery-shirts a img {
+    position: relative;
+    margin-bottom: 10px;
+    width: 740px;
+}
