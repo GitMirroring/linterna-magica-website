@@ -22,7 +22,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
   <head>
-    <title>Linterna M&aacute;gica</title>
+    <title>Downloading Linterna M&aacute;gica <!--#echo var="REDIRECT_LM_DOWNLOAD"--></title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     
     <meta name="author" content="Ivaylo Valkov - ivaylo@e-valkov.org" />
