@@ -282,6 +282,13 @@ a:hover {
     font-size: 22px;
 }
 
+.slogan-shirts-text-bg {
+    display:bock;
+    position: relative;
+    left: -18px;
+    font-size: 18px;
+}
+
 .header .slogan .video {
     font-size: 42px;
     text-transform: lowercase;
