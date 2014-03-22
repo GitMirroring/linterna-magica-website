@@ -72,14 +72,6 @@ window.addEvent('domready', function () {
     
     // End of Piwik tracking
 
-    // Shirts
-    // var date = new Date();
-    // var end_date = new Date("March 20, 2014 00:00:00");
-    // var diff = Math.ceil(Math.abs(date.getTime() - end_date.getTime())/ (1000* 60 * 60 * 24));
-    // var days = $('days-count').set('text', diff);
-
-    // End of shirts
-
 	//new Fx.SmoothScroll(window);
 	acc = new Fx.Accordion($$('h2'), $$('.hider'),{
 		display: -1,
@@ -94,22 +86,16 @@ window.addEvent('domready', function () {
 
 	// Remove the single image static header gallery
 	// Clone the screenshots and insert them as the new gallery
-	// var gallery = $("gallery-static").clone();
-	// gallery.setProperty("id","gallery-clone");
-	// gallery.inject("gallery", "before");
-	// $("gallery").destroy();
-	// $("gallery-clone").setProperty("id", "gallery");
-
-	// new viewer($$('#gallery a'),{
-	// 	mode: 'alpha',
-	// 	    interval: 5000
-	// 	    }).play(true);
+	var gallery = $("gallery-static").clone();
+	gallery.setProperty("id","gallery-clone");
+	gallery.inject("gallery", "before");
+	$("gallery").destroy();
+	$("gallery-clone").setProperty("id", "gallery");
 
 	new viewer($$('#gallery a'),{
-		mode: 'right',
+		mode: 'alpha',
 		    interval: 5000
 		    }).play(true);
-
 
 
     // Slimbox had processed the page before the dynamic gallery was created

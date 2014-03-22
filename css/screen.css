@@ -308,11 +308,24 @@ a:hover {
     margin-left: 450px;
 }
 
+.slogan-bg {
+    text-indent: -0.6em !important;
+}
+
+
 .second-slogan-line2 {
     position: absolute;
     top: 35px;
     font-size: 18px;
     margin-left: 470px;
+}
+
+.second-slogan-line1-bg {
+    margin-left: 460px !important;
+}
+
+.second-slogan-line2-bg {
+    margin-left: 480px !important;
 }
 
 #iceweasel {
